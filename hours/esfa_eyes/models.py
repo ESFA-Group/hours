@@ -21,6 +21,8 @@ def default_financial_info():
 	return {
 		'balance_rials_official': EsfaEyesInfo(0, who_can_see=access_mappings["financial_info"]).__dict__,
 		'balance_rials': EsfaEyesInfo(0, who_can_see=access_mappings["financial_info"]).__dict__,
+		'montly_received_kia_elec': EsfaEyesMonltyInfo(who_can_see=access_mappings["financial_info"]).__dict__,
+		'montly_received_pishtaz': EsfaEyesMonltyInfo(who_can_see=access_mappings["financial_info"]).__dict__,
 		'montly_checks_received': EsfaEyesMonltyInfo(who_can_see=access_mappings["financial_info"]).__dict__,
 		'montly_checks_issued': EsfaEyesMonltyInfo(who_can_see=access_mappings["financial_info"]).__dict__,
 		'montly_installment': EsfaEyesMonltyInfo(who_can_see=access_mappings["financial_info"]).__dict__,

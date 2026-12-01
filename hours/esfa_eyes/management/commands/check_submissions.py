@@ -31,6 +31,8 @@ PROXIES = {
 TITLEMAPPING = {
 	"balance_rials_official": 'موجودی حساب‌های رسمی (ریال)',
 	"balance_rials": 'موجودی حساب‌های غیر رسمی (ریال)',
+	"montly_received_kia_elec": 'دریافتی از کیا الکترونیک (ریال)',
+	"montly_received_pishtaz": 'دریافتی از پیشتاز (ریال)',
 	"balance_dollars": 'موجودی دلاری',
 	"montly_checks_received": 'چک‌های دریافتی (ریال)',
 	"montly_checks_issued": 'چک‌های صادر شده (ریال)',
