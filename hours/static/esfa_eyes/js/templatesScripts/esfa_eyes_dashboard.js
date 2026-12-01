@@ -4,6 +4,8 @@ let Debug = false;
 const titleMapping = {
 	balance_rials_official: 'موجودی حساب‌های رسمی (ریال)',
 	balance_rials: 'موجودی حساب‌های غیر رسمی (ریال)',
+	montly_received_kia_elec: 'دریافتی از کیا الکترونیک (ریال)',
+	montly_received_pishtaz: 'دریافتی از پیشتاز (ریال)',
 	balance_dollars: 'موجودی دلاری',
 	montly_checks_received: 'چک‌های دریافتی (ریال)',
 	montly_checks_issued: 'چک‌های صادر شده (ریال)',
@@ -65,6 +67,8 @@ const keyToModelFieldMap = {
 	// financial_info
 	balance_rials_official: 'financial_info',
 	balance_rials: 'financial_info',
+	montly_received_kia_elec: 'financial_info',
+	montly_received_pishtaz: 'financial_info',
 	montly_checks_received: 'financial_info',
 	montly_checks_issued: 'financial_info',
 	montly_installment: 'financial_info',
@@ -546,6 +550,7 @@ async function initTables(data = null) {
 	document.getElementById('dashboard-container').innerHTML = '';
 
 	createNumericTable(data, 'موجودی‌ها', ['balance_rials', 'balance_rials_official'], window.USER.is_FinancialManager);
+	createObjectTable(data, 'دریافتی‌ها', ['montly_received_kia_elec', 'montly_received_pishtaz'], window.USER.is_FinancialManager, true);
 	createObjectTable(data, 'موجودی‌ دلاری', ['balance_dollars'], window.USER.is_InternationalFinanceManager, true);
 	createObjectTable(data, 'چک‌ها', ['montly_checks_issued', 'montly_checks_received', 'montly_installment'], window.USER.is_FinancialManager);
 	createObjectTable(data, 'فروش کل', ['montly_total_sales', 'montly_international_total_sales'], window.USER.is_FinancialManager || window.USER.is_InternationalSalesManager, true);
