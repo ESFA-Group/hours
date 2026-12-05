@@ -14,6 +14,25 @@ def user_directory_path(instance, filename) -> str:
 	return f"personal/{instance.username}/{filename}"
 
 
+USER_EDITABLE_FIELDS = (
+	"username", "first_name", "last_name", "email", "is_active",
+	"first_name_p", "last_name_p",
+	"wage", "base_payment", "reduction1", "reduction2", "reduction3", "food_reduction",
+	"addition1", "addition2", "comment", "payment_type",
+	"manager_level_1", "manager_level_2",
+	"is_HourVerifier", "is_SupremeHourVerifier",
+	"is_staff_info_viewer", "is_detailed_sales_viewer", "is_global_sales_viewer",
+	"is_FinancialManager_readonly", "is_InternationalFinanceManager_readonly",
+	"is_InternationalSalesManager_readonly", "is_ProductionManager_readonly",
+	"is_KiaProductionManager_readonly", "is_KavoshProductionManager_readonly",
+	"remote_percentage", "staff_group_tag", "staff_code", "verifier_group_tags", "auto_hour_ID",
+	"national_ID", "mobile1", "mobile2", "emergency_phone", "address", "laptop_info", "dob",
+	"bank_name", "card_number", "account_number", "SHEBA_number",
+	"personal_image", "national_ID_front_image", "national_ID_back_image",
+	"birth_cert_first_page", "birth_cert_changes_page", "student_card", "military_service_card",
+)
+
+
 class User(AbstractUser):
 	first_name_p = models.CharField("first name persian", max_length=150, blank=True)
 	last_name_p = models.CharField("last name persian", max_length=150, blank=True)
@@ -141,6 +160,12 @@ class User(AbstractUser):
 	military_service_card = models.ImageField(
 		"military_service_card", upload_to=user_directory_path, blank=True
 	)
+
+	class Meta(AbstractUser.Meta):
+		# per-field edit rights in the admin: a non-superuser may edit a User field
+		# only with sheets.edit_user_<field>. Fields not listed (password, dates,
+		# admin.UserAdmin.RESTRICTED_FIELDS) stay superuser-only.
+		permissions = [(f"edit_user_{f}", f"Can edit user field: {f}") for f in USER_EDITABLE_FIELDS]
 
 	def __str__(self):
 		return self.get_full_name()

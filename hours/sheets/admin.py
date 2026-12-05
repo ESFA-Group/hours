@@ -163,7 +163,24 @@ class UserAdmin(ImportExportModelAdmin, admin.ModelAdmin):
         if not request.user.is_superuser:
             return exclude + self.RESTRICTED_FIELDS
         return exclude
-    
+
+    def get_readonly_fields(self, request, obj=None):
+        readonly = list(super().get_readonly_fields(request, obj))
+        if request.user.is_superuser:
+            return readonly
+        # field-level rights: see User.Meta.permissions
+        return readonly + [
+            f.name for f in self.model._meta.concrete_fields
+            if f.editable and not f.primary_key and f.name not in self.RESTRICTED_FIELDS
+            and not request.user.has_perm(f"sheets.edit_user_{f.name}")
+        ]
+
+    def has_import_permission(self, request):
+        # import writes any column, bypassing field rights; only full editors may use it
+        return super().has_import_permission(request) and all(
+            request.user.has_perm(f"sheets.edit_user_{f}") for f in USER_EDITABLE_FIELDS
+        )
+
     def changelist_view(self, request, extra_context=None):
         if "is_active__exact" not in request.GET:
             q = request.GET.copy()
