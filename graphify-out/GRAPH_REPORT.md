@@ -1,16 +1,16 @@
-# Graph Report - hours  (2026-11-01)
+# Graph Report - hours  (2026-12-05)
 
 ## Corpus Check
-- 269 files · ~344,047 words
+- 278 files · ~351,036 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 3465 nodes · 7357 edges · 312 communities (212 shown, 100 thin omitted)
-- Extraction: 82% EXTRACTED · 18% INFERRED · 0% AMBIGUOUS · INFERRED: 1308 edges (avg confidence: 0.58)
+- 3530 nodes · 7463 edges · 328 communities (215 shown, 113 thin omitted)
+- Extraction: 82% EXTRACTED · 18% INFERRED · 0% AMBIGUOUS · INFERRED: 1312 edges (avg confidence: 0.58)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c7f48b0f`
+- Built from commit: `8444442c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -130,9 +130,12 @@
 - .get
 - Ti
 - customPermissions.py
+- Bi
+- Ee
 - test_fetch_sheet.py
 - customDecorators.py
 - connector_template_filters.py
+- dn
 - global_loader.js
 - nodeName
 - global_loader.js
@@ -154,12 +157,15 @@
 - 0021_auto_20240724_1102.py
 - 0044_add_description_to_sheet_data.py
 - 0052_hour_approval_workflow.py
+- OrderFoodApiView
 - theme.js
 - xe
 - vpn.sh
 - EsfaEyesConfig
 - 0004_auto_20251004_1306.py
 - 0006_update_balance_dollar_fields.py
+- sheet_mobile.js
+- sheet_mobile.js
 - main
 - SheetsConfig
 - 0043_update_sheet_user_names.py
@@ -168,6 +174,10 @@
 - urlify.js
 - db_backup.sh
 - vpn_dry.sh
+- DailyFoodsOrder
+- xe
+- 0007_add_kia_99.py
+- 0009_update_esfa_eyes_user_access.py
 - fetch-db-from-server.sh
 - asgi.py
 - wsgi.py
@@ -217,6 +227,12 @@
 - webpack.config.js
 - webpack.config.js
 - hours
+- 0056_user_staff_code.py
+- 0059_user_field_permissions.py
+- MainReportView
+- .post
+- 0057_project_is_active.py
+- 0058_performance_allow_zero.py
 
 ## God Nodes (most connected - your core abstractions)
 1. `i()` - 69 edges
@@ -235,21 +251,21 @@
   hours/esfa_eyes/admin.py → hours/esfa_eyes/models.py
 - `Migration` --uses--> `EsfaEyes`  [INFERRED]
   hours/esfa_eyes/migrations/0005_add_user_access_to_eyes.py → hours/esfa_eyes/models.py
+- `add_kia_99()` --calls--> `EsfaEyesProductInfo`  [INFERRED]
+  hours/esfa_eyes/migrations/0007_add_kia_99.py → hours/esfa_eyes/schemas/esfa_eyes_info.py
+- `Migration` --uses--> `EsfaEyesProductInfo`  [INFERRED]
+  hours/esfa_eyes/migrations/0007_add_kia_99.py → hours/esfa_eyes/schemas/esfa_eyes_info.py
 - `Migration` --uses--> `EsfaEyes`  [INFERRED]
   hours/esfa_eyes/migrations/0008_update_esfa_eyes_user_access.py → hours/esfa_eyes/models.py
-- `re()` --indirect_call--> `_e()`  [INFERRED]
-  hours/sheets/static/sheets/js/plotly-basic.min.js → hours/sheets/static/sheets/js/bootstrap.bundle.min.js
-- `re()` --indirect_call--> `_e()`  [INFERRED]
-  hours/static/sheets/js/plotly-basic.min.js → hours/static/sheets/js/bootstrap.bundle.min.js
 
 ## Import Cycles
 - None detected.
 
-## Communities (312 total, 100 thin omitted)
+## Communities (328 total, 113 thin omitted)
 
 ### Community 0 - "plotly-basic.min.js"
 Cohesion: 0.06
-Nodes (120): _(), De(), F(), B(), V(), y(), A(), fe() (+112 more)
+Nodes (119): _(), De(), F(), B(), y(), A(), fe(), G() (+111 more)
 
 ### Community 1 - "plotly-basic.min.js"
 Cohesion: 0.06
@@ -268,7 +284,7 @@ Cohesion: 0.07
 Nodes (58): base64encode(), collectHeadRows(), collectImages(), collectRows(), CollectXmlssData(), downloadFile(), drawAutotableElements(), drawAutotableText() (+50 more)
 
 ### Community 5 - "._reload"
-Cohesion: 0.07
+Cohesion: 0.06
 Nodes (9): FinancialDisplayTests, MandatoryScoreTests, PageRenderTests, PaymentRewardTests, PerformancePermissionTests, PerformanceRewardTestBase, TestCase, ReviewLockTests (+1 more)
 
 ### Community 6 - "food_data.js"
@@ -280,40 +296,44 @@ Cohesion: 0.07
 Nodes (49): addEmptyFoodRow(), convertTableData(), CURRENT_MONTH, CURRENT_MONTH_WEEKS, [CURRENT_WEEK, CURRENT_WEEK_INDEX], CURRENT_YEAR, editFoodsBtnClick(), export_excel_click() (+41 more)
 
 ### Community 8 - "JQuery-3.6.0.min.js"
-Cohesion: 0.10
-Nodes (18): at(), ce(), e(), ge(), It(), j(), je(), l() (+10 more)
+Cohesion: 0.09
+Nodes (30): at(), b(), be(), ce(), e(), Ee(), ge(), he() (+22 more)
 
 ### Community 9 - "xregexp.js"
 Cohesion: 0.07
 Nodes (29): _arrayLikeToArray(), augment(), buildAstral(), cacheAstral(), cacheInvertedBmp(), charCode(), clipDuplicates(), copyRegex() (+21 more)
 
 ### Community 10 - "JQuery-3.6.0.min.js"
-Cohesion: 0.09
-Nodes (30): at(), b(), be(), ce(), e(), Ee(), ge(), he() (+22 more)
+Cohesion: 0.10
+Nodes (18): at(), ce(), e(), ge(), It(), j(), je(), l() (+10 more)
 
 ### Community 11 - "esfa_persian_holidays.min.js"
 Cohesion: 0.12
 Nodes (25): _(), a(), c(), d(), dt(), f(), ft(), h() (+17 more)
 
+### Community 12 - "remove"
+Cohesion: 0.11
+Nodes (3): Bi, Nn, kn()
+
 ### Community 13 - "esfa_persian_holidays.min.js"
-Cohesion: 0.12
-Nodes (25): _(), a(), c(), d(), dt(), f(), ft(), h() (+17 more)
+Cohesion: 0.11
+Nodes (26): _(), a(), c(), d(), dt(), f(), ft(), h() (+18 more)
 
 ### Community 14 - "api_views.py"
-Cohesion: 0.13
-Nodes (30): _apply_rejection(), camel_to_snake(), _can_edit_performance_m1(), _can_edit_performance_m2(), _can_edit_review(), _can_force_submit_supreme(), _can_reject_manager_level_1(), _can_reject_manager_level_2() (+22 more)
+Cohesion: 0.15
+Nodes (29): _apply_rejection(), _can_edit_performance_m1(), _can_edit_performance_m2(), _can_edit_review(), _can_force_submit_supreme(), _can_reject_manager_level_1(), _can_reject_manager_level_2(), _can_reject_supreme() (+21 more)
 
 ### Community 15 - "jquery.js"
 Cohesion: 0.06
 Nodes (13): computeStyleTests(), dataAttr(), finalPropName(), getData(), Identity(), leverageNative(), NOTE: This can be skipped if there are no unmatched elements (i.e., `matchedCoun, TODO: Now that all calls to _data and _removeData have been replaced (+5 more)
 
 ### Community 16 - "EsfaEyes"
-Cohesion: 0.09
-Nodes (16): Migration, EsfaEyes, DailyFoodsOrder, DailyReportManagement, DailyReportSettingManager, DailyReportUser, ExportDailyReportManagement, PaymentApiView (+8 more)
+Cohesion: 0.11
+Nodes (15): EsfaEyes, DailyReportManagement, DailyReportSettingManager, DailyReportUser, ExportDailyReportManagement, PaymentApiView, ProjectListApiView, PublicMonthlyReportApiView (+7 more)
 
 ### Community 17 - "verify_hour_panel.js"
 Cohesion: 0.11
-Nodes (36): approvalPayload, BREAKDOWN_CHIPS, calculateRowTotalMinutes(), clearSelectedUser(), constructTable(), currentMonth, currentYear, flattenSections() (+28 more)
+Nodes (38): approvalPayload, BREAKDOWN_CHIPS, calculateRowTotalMinutes(), clearSelectedUser(), computeAddition3(), constructTable(), currentMonth, currentYear (+30 more)
 
 ### Community 18 - ".trigger"
 Cohesion: 0.10
@@ -321,15 +341,11 @@ Nodes (3): AllowClear(), InputData(), MaximumSelectionLength()
 
 ### Community 19 - "verify_hour_panel.js"
 Cohesion: 0.11
-Nodes (36): approvalPayload, BREAKDOWN_CHIPS, calculateRowTotalMinutes(), clearSelectedUser(), constructTable(), currentMonth, currentYear, flattenSections() (+28 more)
-
-### Community 20 - "Ui"
-Cohesion: 0.08
-Nodes (4): $, remove(), Ui, W
+Nodes (38): approvalPayload, BREAKDOWN_CHIPS, calculateRowTotalMinutes(), clearSelectedUser(), computeAddition3(), constructTable(), currentMonth, currentYear (+30 more)
 
 ### Community 21 - "Sheet"
-Cohesion: 0.11
-Nodes (8): DataFrame, converter function 		convert string with hh:mm fromat to minutes  		Deliberately, One day's minutes per column, with "Rest" reduced to what it really deducts., transforms sheet data to a pandas DataFrame. 		all project cols and "Hours" col, Non-blocking warnings for the hours page and verifier panels. 		Informational on, Days with Forget hours but no Attendance. These block submission -- 		you can't, Days that have Remote/Mission/Forget hours but no Description. 		These block sub, Sheet
+Cohesion: 0.10
+Nodes (9): DataFrame, converter function 		convert string with hh:mm fromat to minutes  		Deliberately, One day's minutes per column, with "Rest" reduced to what it really deducts., transforms sheet data to a pandas DataFrame. 		all project cols and "Hours" col, Non-blocking warnings for the hours page and verifier panels. 		Informational on, Days with Forget hours but no Attendance. These block submission -- 		you can't, Days that have Remote/Mission/Forget hours but no Description. 		These block sub, Month totals as "hh:mm" for the payment table. Rest is what it really 		deducts (+1 more)
 
 ### Community 22 - "models.py"
 Cohesion: 0.06
@@ -339,17 +355,13 @@ Nodes (15): AbstractUser, Migration, Migration, Migration, Migration, current_mo
 Cohesion: 0.08
 Nodes (25): $(), Ae(), B(), Be(), $e(), fe(), Ge(), ht() (+17 more)
 
-### Community 24 - "ln"
-Cohesion: 0.08
-Nodes (3): dn, ln, en()
-
 ### Community 25 - "select2.full.js"
 Cohesion: 0.08
 Nodes (15): callDep(), ContainerCSS(), countResults(), DropdownCSS(), handler(), hasProp(), makeNormalize(), makeRelParts() (+7 more)
 
 ### Community 27 - "bootstrap.bundle.min.js"
-Cohesion: 0.10
-Nodes (22): ae(), C(), D(), _e(), getDataAttributes(), he(), k(), L() (+14 more)
+Cohesion: 0.11
+Nodes (19): ae(), C(), D(), _e(), getDataAttributes(), getSelectorFromElement(), k(), L() (+11 more)
 
 ### Community 28 - "bootstrap-table-filter-control.min.js"
 Cohesion: 0.18
@@ -365,7 +377,7 @@ Nodes (18): ae(), C(), D(), _e(), getDataAttributes(), k(), L(), M() (+10 more)
 
 ### Community 31 - "ln"
 Cohesion: 0.08
-Nodes (4): dn, getSelectorFromElement(), ln, en()
+Nodes (3): dn, ln, en()
 
 ### Community 32 - "bootstrap-table-filter-control.min.js"
 Cohesion: 0.18
@@ -392,11 +404,11 @@ Cohesion: 0.12
 Nodes (6): AjaxAdapter(), DecoratedClass(), Defaults(), makeRequire(), Options(), SingleSelection()
 
 ### Community 41 - "esfa_eyes_dashboard.js"
-Cohesion: 0.08
-Nodes (40): createInfoIcon(), createNumericTable(), createObjectTable(), getBackgroundColor(), getCurrencies(), getDetailedSales(), getEyesData(), getRemainingDays() (+32 more)
+Cohesion: 0.16
+Nodes (20): createInfoIcon(), createNumericTable(), createObjectTable(), getBackgroundColor(), getCurrencies(), getDetailedSales(), getEyesData(), getRemainingDays() (+12 more)
 
 ### Community 42 - "ke"
-Cohesion: 0.22
+Cohesion: 0.20
 Nodes (23): Be(), Bt(), Ce(), ee(), Fe(), Gt(), Ht(), ie() (+15 more)
 
 ### Community 43 - "xn"
@@ -407,21 +419,21 @@ Nodes (7): getElementFromSelector(), xn, An(), bn(), tn(), wn(), yn()
 Cohesion: 0.13
 Nodes (3): AttachContainer(), InfiniteScroll(), MultipleSelection()
 
+### Community 46 - "esfa_eyes_dashboard.js"
+Cohesion: 0.12
+Nodes (3): Ii, q, remove()
+
 ### Community 47 - "ke"
 Cohesion: 0.22
 Nodes (23): Be(), Bt(), Ce(), ee(), Fe(), Gt(), Ht(), ie() (+15 more)
-
-### Community 48 - ".hide"
-Cohesion: 0.09
-Nodes (3): Bi, Nn, kn()
 
 ### Community 49 - "xn"
 Cohesion: 0.20
 Nodes (6): xn, An(), bn(), tn(), wn(), yn()
 
 ### Community 50 - "models.py"
-Cohesion: 0.08
-Nodes (26): EsfaEyesAdmin, Migration, Migration, migrate_kia_products_info(), Migration, add_kia_99(), Migration, add_total_insured_non_staffs() (+18 more)
+Cohesion: 0.12
+Nodes (18): EsfaEyesAdmin, Migration, Migration, migrate_kia_products_info(), Migration, add_shortage_fields(), Migration, Migration (+10 more)
 
 ### Community 51 - "daily_report_management.js"
 Cohesion: 0.15
@@ -432,20 +444,16 @@ Cohesion: 0.15
 Nodes (16): CURRENT_MONTH, CURRENT_YEAR, disable_btns(), enable_btns(), export_reports(), get_active_day_report(), get_reporting_limit(), get_reports_by_users() (+8 more)
 
 ### Community 54 - ".getOrCreateInstance"
-Cohesion: 0.23
-Nodes (12): b(), be(), Ee(), he(), le(), Oe(), qe(), se() (+4 more)
+Cohesion: 0.16
+Nodes (20): createInfoIcon(), createNumericTable(), createObjectTable(), getBackgroundColor(), getCurrencies(), getDetailedSales(), getEyesData(), getRemainingDays() (+12 more)
 
 ### Community 56 - "admin.py"
-Cohesion: 0.12
-Nodes (10): Food_dataAdmin, Meta, ProjectAdmin, ReportAdmin, ReportSettingAdmin, SheetAdmin, UserAdmin, UserExportForm (+2 more)
-
-### Community 57 - "FoodCostManagementApiView"
-Cohesion: 0.18
-Nodes (3): FoodCostManagementApiView, OrderFoodApiView, Food_data
+Cohesion: 0.10
+Nodes (11): Food_dataAdmin, Meta, ProjectAdmin, ReportAdmin, ReportSettingAdmin, SheetAdmin, UserAdmin, UserExportForm (+3 more)
 
 ### Community 58 - "MonthlyReportApiView"
-Cohesion: 0.13
-Nodes (10): MonthlyReportApiView, PublicMonthlyReportApiView, QuerySet, Series, Return False when code has new fields but the DB migration is not applied yet., Normalize old row shapes in memory only; reports must not write sheets., Whole minutes per cell. Project cells are percentage * minutes, so they are, returns sheet column sums (+2 more)
+Cohesion: 0.20
+Nodes (7): MonthlyReportApiView, QuerySet, Series, Return False when code has new fields but the DB migration is not applied yet., Normalize old row shapes in memory only; reports must not write sheets., Whole minutes per cell. Project cells are percentage * minutes, so they are, returns sheet column sums
 
 ### Community 59 - "jsuites.js"
 Cohesion: 0.14
@@ -454,6 +462,10 @@ Nodes (6): gamma0(), gamma1(), rotr(), shr(), sigma0(), sigma1()
 ### Community 61 - ".get"
 Cohesion: 0.13
 Nodes (7): HidePlaceholder(), InitSelection(), MaximumInputLength(), MinimumInputLength(), Placeholder(), Query(), Tokenizer()
+
+### Community 64 - "ft"
+Cohesion: 0.19
+Nodes (3): ft, getElementFromSelector(), getSelectorFromElement()
 
 ### Community 65 - "jsuites.js"
 Cohesion: 0.14
@@ -472,7 +484,7 @@ Cohesion: 0.17
 Nodes (18): addCombinator(), assert(), compile(), condense(), createPositionalPseudo(), elementMatcher(), find(), markFunction() (+10 more)
 
 ### Community 69 - "EsfaEyesApiView"
-Cohesion: 0.15
+Cohesion: 0.17
 Nodes (9): CheckSubmissionsApiView, CurrenciesApiView, DetailedSalesApiView, EsfaEyesApiView, GlobalSalesApiView, APIView, Server-side proxy for the brsapi.ir Gold/Currency feed.  	The browser cannot cal, Superuser-only manual dry run of check_submissions, directly or via Hiddify/vpn_ (+1 more)
 
 ### Community 71 - "daily_report.js"
@@ -480,8 +492,8 @@ Cohesion: 0.18
 Nodes (12): CURRENT_MONTH, CURRENT_YEAR, get_active_day_report(), get_report(), getRequest(), handle_submit_button_activation(), is_submit_valid(), postRequest() (+4 more)
 
 ### Community 72 - "views.py"
-Cohesion: 0.21
-Nodes (14): BaseView, DailyReport, DailyReportManagement, FoodDataView, FoodFormView, HomePageView, HoursInfoView, HoursView (+6 more)
+Cohesion: 0.14
+Nodes (18): BaseView, DailyReport, DailyReportManagement, FoodDataView, FoodFormView, HomePageView, HoursInfoView, HoursView (+10 more)
 
 ### Community 73 - ".on"
 Cohesion: 0.22
@@ -492,7 +504,7 @@ Cohesion: 0.18
 Nodes (12): CURRENT_MONTH, CURRENT_YEAR, get_active_day_report(), get_report(), getRequest(), handle_submit_button_activation(), is_submit_valid(), postRequest() (+4 more)
 
 ### Community 76 - "N"
-Cohesion: 0.23
+Cohesion: 0.21
 Nodes (4): N(), parents(), fn(), pn()
 
 ### Community 77 - "N"
@@ -548,8 +560,12 @@ Cohesion: 0.15
 Nodes (7): IsDailyReportManager, IsFoodManager, IsHoursVerifier, IsPaymentManager, IsProjectReportManager, Allows access only to Report management., Allows access only to FoodManagers.
 
 ### Community 91 - "task_utils.py"
-Cohesion: 0.23
-Nodes (7): Command, BaseCommand, ensure_status_dir(), get_task_status(), get_task_status_path(), is_any_task_running(), set_task_status()
+Cohesion: 0.19
+Nodes (8): Command, BaseCommand, ensure_status_dir(), get_task_status(), get_task_status_path(), is_any_task_running(), set_task_status(), ImportStatusView
+
+### Community 95 - "Bi"
+Cohesion: 0.16
+Nodes (8): add_total_insured_non_staffs(), Migration, add_monthly_receipts(), Migration, default_financial_info(), default_international_sales_info(), EsfaEyesInfo, EsfaEyesMonltyInfo
 
 ### Community 96 - "bootstrap-table.min.js"
 Cohesion: 0.35
@@ -564,12 +580,16 @@ Cohesion: 0.26
 Nodes (4): Regression for the reported bug (Soheil Safavi, 1405/5 day 5).          Rest "0., Guard against an over-strict validator.          255 live cells hold the int 0,, The save endpoint must canonicalize duration cells before storing them., SheetTimeCellApiTests
 
 ### Community 99 - "View"
-Cohesion: 0.18
-Nodes (7): DetailedReportView, HoursExcelImportView, ImportStatusView, PaymentExcelExportView, PaymentExcelImportView, UsersMonthlyReportView, View
+Cohesion: 0.19
+Nodes (11): DetailedReportView, drop_zero_columns(), HoursExcelImportView, PaymentExcelExportView, ProjectsYearlyReportView, DataFrame, QuerySet, Series (+3 more)
 
 ### Community 101 - "domManip"
 Cohesion: 0.20
 Nodes (12): buildFragment(), buildParams(), cloneCopyEvent(), disableScript(), DOMEval(), domManip(), getAll(), isArrayLike() (+4 more)
+
+### Community 102 - "Bi"
+Cohesion: 0.15
+Nodes (12): 1. Prepare the server (once, needs sudo), 2. Get the code, 3. Bring the data, 4. Production settings: `data/local.py`, 5. nginx-proxy settings for this host, 6. Image, build and start, 7. Scheduled jobs (host systemd, needs sudo), 8. Smoke test (+4 more)
 
 ### Community 103 - "bootstrap-table.min.js"
 Cohesion: 0.35
@@ -584,12 +604,16 @@ Cohesion: 0.38
 Nodes (8): checker(), clearAcross(), hide(), reset(), show(), showClear(), showQuestion(), updateCounter()
 
 ### Community 113 - ".get"
-Cohesion: 0.38
-Nodes (3): MediaServeView, PersonalInfoView, Serve files from MEDIA_ROOT through Django.  	django.conf.urls.static.static() o
+Cohesion: 0.29
+Nodes (4): MediaServeView, PaymentExcelImportView, PersonalInfoView, Serve files from MEDIA_ROOT through Django.  	django.conf.urls.static.static() o
 
 ### Community 115 - "customPermissions.py"
 Cohesion: 0.22
 Nodes (4): hasDetailedSalesAccess, hasEsfaEyesAccess, hasGlobalSalesAccess, hasStaffInfoAccess
+
+### Community 117 - "Ee"
+Cohesion: 0.23
+Nodes (12): b(), be(), Ee(), he(), le(), Oe(), qe(), se() (+4 more)
 
 ### Community 118 - "test_fetch_sheet.py"
 Cohesion: 0.33
@@ -623,10 +647,6 @@ Nodes (5): Migration, populate_auto_hour_id(), Populate auto_hour_ID field based
 Cohesion: 0.47
 Nodes (5): esfa_persian_holidays, getHolidays(), IsHoliday(), persianCharsMap, replaceChars()
 
-### Community 132 - "JSONResponseMixin"
-Cohesion: 0.40
-Nodes (4): JSONResponseMixin, A mixin that can be used to render a JSON response., Returns a JSON response, transforming 'context' to make the payload., Returns an object that will be serialized as JSON by json.dumps().
-
 ### Community 134 - "esfa_persian_holidays.js"
 Cohesion: 0.47
 Nodes (5): esfa_persian_holidays, getHolidays(), IsHoliday(), persianCharsMap, replaceChars()
@@ -634,10 +654,6 @@ Nodes (5): esfa_persian_holidays, getHolidays(), IsHoliday(), persianCharsMap, r
 ### Community 136 - "ajax-form.js"
 Cohesion: 0.50
 Nodes (3): RFC-2046, doAjaxSubmit(), replaceDocument()
-
-### Community 137 - ".get_info"
-Cohesion: 0.50
-Nodes (3): ProjectsYearlyReportView, QuerySet, Series
 
 ### Community 140 - "export_selectable_fields.js"
 Cohesion: 0.60
@@ -655,20 +671,32 @@ Nodes (3): cycleTheme(), initTheme(), setTheme()
 Cohesion: 0.67
 Nodes (4): he(), le(), qt(), xe()
 
+### Community 157 - "sheet_mobile.js"
+Cohesion: 0.50
+Nodes (7): applyFocus(), enableTouchEditing(), exitFocus(), initFocusMode(), isFocused(), isNarrow(), tableHeight()
+
+### Community 158 - "sheet_mobile.js"
+Cohesion: 0.50
+Nodes (7): applyFocus(), enableTouchEditing(), exitFocus(), initFocusMode(), isFocused(), isNarrow(), tableHeight()
+
+### Community 172 - "xe"
+Cohesion: 0.67
+Nodes (4): he(), le(), qt(), xe()
+
 ## Knowledge Gaps
-- **147 isolated node(s):** `vpn.sh script`, `vpn_dry.sh script`, `Migration`, `Migration`, `Migration` (+142 more)
+- **163 isolated node(s):** `vpn.sh script`, `vpn_dry.sh script`, `Migration`, `Migration`, `Migration` (+158 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **100 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **113 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `y()` connect `plotly-basic.min.js` to `JQuery-3.6.0.min.js`, `jdate.min.js`, `food_data.js`?**
+- **Why does `y()` connect `plotly-basic.min.js` to `jdate.min.js`, `JQuery-3.6.0.min.js`, `sheet_mobile.js`, `food_data.js`?**
   _High betweenness centrality (0.007) - this node is a cross-community bridge._
-- **Why does `ln` connect `ln` to `remove`, `Ui`, `bootstrap.bundle.min.js`, `ci`?**
+- **Why does `y()` connect `plotly-basic.min.js` to `JQuery-3.6.0.min.js`, `jdate.min.js`, `sheet_mobile.js`, `food_data.js`?**
+  _High betweenness centrality (0.007) - this node is a cross-community bridge._
+- **Why does `renderSheet()` connect `food_data.js` to `plotly-basic.min.js`?**
   _High betweenness centrality (0.006) - this node is a cross-community bridge._
-- **Why does `y()` connect `plotly-basic.min.js` to `jdate.min.js`, `JQuery-3.6.0.min.js`, `food_data.js`?**
-  _High betweenness centrality (0.005) - this node is a cross-community bridge._
 - **Are the 52 inferred relationships involving `i()` (e.g. with `ae()` and `dr()`) actually correct?**
   _`i()` has 52 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 52 inferred relationships involving `i()` (e.g. with `ae()` and `dr()`) actually correct?**
