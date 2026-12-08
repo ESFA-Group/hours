@@ -4,8 +4,10 @@ let Debug = false;
 const titleMapping = {
 	balance_rials_official: 'موجودی حساب‌های رسمی (ریال)',
 	balance_rials: 'موجودی حساب‌های غیر رسمی (ریال)',
-	montly_received_kia_elec: 'دریافتی از کیا الکترونیک (ریال)',
-	montly_received_pishtaz: 'دریافتی از پیشتاز (ریال)',
+	montly_received_kia_elec: 'دریافتی از کیاالکترونیک جهت خرید قطعه (ریال)',
+	montly_received_kia_elec_share: 'دریافتی از کیاالکترونیک جهت سهم اسفا (ریال)',
+	montly_received_pishtaz: 'دریافتی از پیشتاز جهت خرید قطعه (ریال)',
+	montly_received_pishtaz_share: 'دریافتی از پیشتاز جهت سهم اسفا (ریال)',
 	balance_dollars: 'موجودی دلاری',
 	montly_checks_received: 'چک‌های دریافتی (ریال)',
 	montly_checks_issued: 'چک‌های صادر شده (ریال)',
@@ -68,7 +70,9 @@ const keyToModelFieldMap = {
 	balance_rials_official: 'financial_info',
 	balance_rials: 'financial_info',
 	montly_received_kia_elec: 'financial_info',
+	montly_received_kia_elec_share: 'financial_info',
 	montly_received_pishtaz: 'financial_info',
+	montly_received_pishtaz_share: 'financial_info',
 	montly_checks_received: 'financial_info',
 	montly_checks_issued: 'financial_info',
 	montly_installment: 'financial_info',
@@ -252,7 +256,7 @@ function createNumericTable(data, title, itemKeys, editable = false, id = "dashb
 
 		tableBody += `
         <tr class="${bgColor}${rowExtraClass}">
-            <td>
+            <td class="${rowTitleClasses[key] || ''}">
                 ${titleMapping[key] || key}
                 ${createInfoIcon(item)}
             </td>
@@ -291,7 +295,7 @@ function createNumericTable(data, title, itemKeys, editable = false, id = "dashb
 	document.getElementById(id).appendChild(card);
 }
 
-function createObjectTable(data, title, itemKeys, editable = false, add_sum = false, percentageConfig = null, columnSumConfig = null, id = "dashboard-container") {
+function createObjectTable(data, title, itemKeys, editable = false, add_sum = false, percentageConfig = null, columnSumConfig = null, id = "dashboard-container", rowTitleClasses = {}) {
 	const availableItems = itemKeys.filter(key => data[key] && typeof data[key]._info === 'object');
 	if (availableItems.length === 0) return;
 
@@ -340,7 +344,7 @@ function createObjectTable(data, title, itemKeys, editable = false, add_sum = fa
 
 		let row = `
         <tr class="${bgColor}${rowExtraClass}" data-row-key="${key}">
-            <td>
+            <td class="${rowTitleClasses[key] || ''}">
                 ${titleMapping[key] || key}
                 ${createInfoIcon(item)}
             </td>`;
@@ -550,7 +554,10 @@ async function initTables(data = null) {
 	document.getElementById('dashboard-container').innerHTML = '';
 
 	createNumericTable(data, 'موجودی‌ها', ['balance_rials', 'balance_rials_official'], window.USER.is_FinancialManager);
-	createObjectTable(data, 'دریافتی‌ها', ['montly_received_kia_elec', 'montly_received_pishtaz'], window.USER.is_FinancialManager, true);
+	createObjectTable(data, 'دریافتی‌ها', ['montly_received_kia_elec', 'montly_received_kia_elec_share', 'montly_received_pishtaz', 'montly_received_pishtaz_share'], window.USER.is_FinancialManager, true, null, null, undefined, {
+		montly_received_kia_elec: 'table-primary', montly_received_kia_elec_share: 'table-primary',
+		montly_received_pishtaz: 'table-secondary', montly_received_pishtaz_share: 'table-secondary',
+	});
 	createObjectTable(data, 'موجودی‌ دلاری', ['balance_dollars'], window.USER.is_InternationalFinanceManager, true);
 	createObjectTable(data, 'چک‌ها', ['montly_checks_issued', 'montly_checks_received', 'montly_installment'], window.USER.is_FinancialManager);
 	createObjectTable(data, 'فروش کل', ['montly_total_sales', 'montly_international_total_sales'], window.USER.is_FinancialManager || window.USER.is_InternationalSalesManager, true);
