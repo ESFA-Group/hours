@@ -232,7 +232,7 @@ function parseJalaliDateTime(dateTimeString) {
 	return gregorianDate;
 }
 
-function createNumericTable(data, title, itemKeys, editable = false, id = "dashboard-container") {
+function createNumericTable(data, title, itemKeys, editable = false, id = "dashboard-container", rowTitleClasses = {}) {
 	const availableItems = itemKeys.filter(key => data[key]);
 	if (availableItems.length === 0) return;
 
