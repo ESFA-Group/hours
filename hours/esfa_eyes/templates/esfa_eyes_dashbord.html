@@ -10,10 +10,12 @@
 <link rel="stylesheet" href="{% static 'esfa_eyes/css/templatesScripts/esfa_eyes_dashboard.css' %}">
 
 {% endblock extra_css %}
+{% block wide %}1{% endblock wide %}
+{% block page_title %}Esfa Eyes{% endblock page_title %}
 {% block body %}
 
 <!-- ======================= body ======================= -->
-<div id="container" class="d-flex flex-column h-100 gap-3 gap-md-4 m-2 mx-md-4">
+<div id="container" class="d-flex flex-column h-100 gap-3 gap-md-4">
     <div id="top-container" class="d-flex flex-row justify-content-between justify-content-md-start gap-md-5">
         <div class="p-2anann">
             <strong>Year</strong>
@@ -24,11 +26,11 @@
         </div>
         <div class="p-2anann">
             <strong>Dollar:</strong>
-            <div id="dollar-holder" class="border rounded p-2 text-muted bg-light pe-none">N/a</div>
+            <div id="dollar-holder" class="border rounded p-2 text-muted tk-readout pe-none">N/a</div>
         </div>
         <div class="p-2anann">
             <strong>Yuan:</strong>
-            <div id="yuan-holder" class="border rounded p-2 text-muted bg-light pe-none">N/a</div>
+            <div id="yuan-holder" class="border rounded p-2 text-muted tk-readout pe-none">N/a</div>
         </div>
 
         {% if request.user.id == 43 %}

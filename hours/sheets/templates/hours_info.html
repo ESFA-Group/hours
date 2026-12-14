@@ -1,22 +1,21 @@
 {% extends "base.html" %}
 {% load static %}
 
+{% block page_title %}Hours Info{% endblock page_title %}
 {% block body %}
 
-    <div class="container">
-
-        <h3 class="d-flex justify-content-center my-4">
-            <strong>What's going on with you</strong>
-        </h3>
-        <div class="row p-3" style="overflow-x: auto;">
-            <div id="user-chart" style="min-width: 800px;">
+        <div class="card tk-section">
+            <div class="tk-section-head"><i class="fa fa-user-clock"></i><h3 class="tk-title">What's going on with you</h3></div>
+            <div class="tk-section-body" style="overflow-x: auto;">
+                <div id="user-chart" style="min-width: 800px;">
+                </div>
             </div>
         </div>
 
-        <div class="row p-3">
-            <div class="d-flex justify-content-around">
+        <div class="card p-3">
+            <div class="d-flex justify-content-around flex-wrap gap-3">
                 <div class="text-center">
-                    <h4>
+                    <h4 class="tk-title mb-2">
                         <strong>Our hero of last month:</strong>
                     </h4>
                     <p id="hero-name">
@@ -27,48 +26,54 @@
                     </strong>
                 </div>
                 <div class="text-center">
-                    <h4>
+                    <h4 class="tk-title mb-2">
                         <strong>In last month:</strong>
                     </h4>
                     <span>
-                        Woking hours mean in E<span style="color: red;">S</span>FA:
-                        <strong><span id="esfa-mean"></span></strong>
+                        Woking hours mean in E<span class="tk-brand-s">S</span>FA:
+                        <strong><span id="esfa-mean" class="num"></span></strong>
                     </span>
                     <br>
                     <span>
                         Your mean working hours:
-                        <strong><span id="user-mean"></span></strong>
+                        <strong><span id="user-mean" class="num"></span></strong>
                     </span>
                     <br>
                     <span>
                         Your mean working hours were
                         <strong><span id="mean-diff"></span> </strong>
-                        E<span style="color: red;">S</span>FA's mean.
+                        E<span class="tk-brand-s">S</span>FA's mean.
                     </span>
                 </div>
             </div>
         </div>
 
-        <h3 class="d-flex justify-content-center my-4">
-            <strong>Your monthly status in this year</strong>
-        </h3>
-        <div class="row p-3" style="overflow-x: auto;">
-            <div id="monthly-chart" style="min-width: 800px;">
+        <div class="card tk-section">
+            <div class="tk-section-head"><i class="fa fa-chart-column"></i><h3 class="tk-title">Your monthly status in this year</h3></div>
+            <div class="tk-section-body" style="overflow-x: auto;">
+                <div id="monthly-chart" style="min-width: 800px;">
+                </div>
             </div>
         </div>
 
-        <h3 class="d-flex justify-content-center my-4">
-            <strong>What's going on in E<span style="color: red;">S</span>FA</strong>
-        </h3>
-        <div class="row p-3" style="overflow-x: auto;">
-            <div id="ESFA-chart" style="min-width: 800px;">
+        <div class="card tk-section">
+            <div class="tk-section-head"><i class="fa fa-building"></i><h3 class="tk-title">What's going on in E<span class="tk-brand-s">S</span>FA</h3></div>
+            <div class="tk-section-body" style="overflow-x: auto;">
+                <div id="ESFA-chart" style="min-width: 800px;">
+                </div>
             </div>
         </div>
-
-    </div>
 
     <script src="{% static 'sheets/js/plotly-basic.min.js' %}"></script>
     <script>
+    // Chart colours come from the design tokens so they follow light/dark mode.
+    const tkColor = (name) => getComputedStyle(document.body).getPropertyValue(name).trim();
+    const tkChartLayout = () => ({
+        paper_bgcolor: "rgba(0,0,0,0)",
+        plot_bgcolor: "rgba(0,0,0,0)",
+        font: { family: "Vazirmatn, Tahoma, sans-serif", color: tkColor("--tk-text") },
+    });
+
     async function getPublicInfo() {
         const url = '{% url "sheets:api_info"%}';
         try {
@@ -96,6 +101,7 @@
         totInfo = Object.assign({}, totInfo || {});
 
         const layout = {
+            ...tkChartLayout(),
             grid: { rows: 1, columns: 3 },
             legend: { "orientation": "h" },
             // margin: {l: 0, r: 0, b: 0, t: 0, p: 0},
@@ -115,7 +121,7 @@
             {
                 title: {
                     text: `This Month: ${Math.floor(monthTotal / 60)}:${monthTotal % 60}`,
-                    font: { family: 'Lato, serif', size: 20 }
+                    font: { family: 'Vazirmatn, Tahoma, sans-serif', size: 20 }
                 },
                 name: "This Month",
                 type: 'pie',
@@ -127,7 +133,7 @@
             {
                 title: {
                     text: `This Year: ${Math.floor(yearTotal / 60)}:${yearTotal % 60}`,
-                    font: { family: 'Lato, serif', size: 20 }
+                    font: { family: 'Vazirmatn, Tahoma, sans-serif', size: 20 }
                 },
                 name: "This Year",
                 type: 'pie',
@@ -139,7 +145,7 @@
             {
                 title: {
                     text: `All the Time: ${Math.floor(totTotal / 60)}:${totTotal % 60}`,
-                    font: { family: 'Lato, serif', size: 20 }
+                    font: { family: 'Vazirmatn, Tahoma, sans-serif', size: 20 }
                 },
                 name: "Total",
                 type: 'pie',
@@ -217,10 +223,10 @@
                 text: userMonthlyHours.map(x => Math.floor(x.total / 60)),
                 type: "bar",
                 marker: {
-                    color: 'rgb(158, 202, 225)',
+                    color: tkColor('--tk-info'),
                     opacity: 0.7,
                     line: {
-                        color: 'rgb(8, 48, 107)',
+                        color: tkColor('--tk-navy-500'),
                         width: 1.5
                     }
                 }
@@ -232,10 +238,10 @@
                 text: esfaMonthlyHours.map(x => parseInt(x.meanHours)),
                 type: "bar",
                 marker: {
-                    color: 'RGBA(255,0,0,0.60)',
+                    color: tkColor('--tk-red'),
                     opacity: 0.7,
                     line: {
-                        color: 'RGBA(130,20,30,1)',
+                        color: tkColor('--tk-red-600'),
                         width: 1.5
                     }
                 }
@@ -243,9 +249,11 @@
         ];
 
         layout = {
+            ...tkChartLayout(),
             xaxis: {
                 tickangle: -45
             },
+            yaxis: { gridcolor: tkColor('--tk-line') },
             barmode: 'group',
             margin: { t: 0 },
         };
@@ -298,7 +306,7 @@
         $("#esfa-mean").text(`${Math.floor(lastEsfaMean / 60)}:${Math.floor(lastEsfaMean % 60)}`);
         $("#user-mean").text(`${Math.floor(lastUserMean / 60)}:${Math.floor(lastUserMean % 60)}`);
         const diff = Math.abs(lastEsfaMean - lastUserMean);
-        const color = lastEsfaMean < lastUserMean ? "green" : "red";
+        const color = lastEsfaMean < lastUserMean ? "var(--tk-ok)" : "var(--tk-danger)";
         const txt = lastEsfaMean <= lastUserMean ? "above" : "under";
         $("#mean-diff").text(`${Math.floor(diff / 60)}:${Math.floor(diff % 60)} ${txt}`).css({ color: color });
     }

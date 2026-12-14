@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+    {% load static %}
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport"
+              content="width=device-width, initial-scale=1.0, user-scalable=no">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <title>{{ request.resolver_match.url_name }}</title>
+        <link rel="stylesheet" href="{% static 'sheets/css/bootstrap.min.css' %}">
+        <link rel="stylesheet" href="{% static 'sheets/css/font-awesome-all.min.css' %}">
+        {% include "partials/tk_head.html" %}
+    </head>
+    <body>
+        <div class="tk-login-bg" data-tk-waves='{"n": 22, "height": 700, "cls": "tk-login-waves"}'></div>
+        <div class="tk-login-body">
+            <div class="tk-login-brand">
+                {% include "partials/tk_brand_mark.html" %}
+                <strong class="tk-brand-name">E<span class="tk-brand-s">S</span>FA Hours</strong>
+            </div>
+            <div class="card tk-login-card">
+                {% block card %}{% endblock card %}
+            </div>
+            {% include "partials/tk_theme_toggle.html" %}
+        </div>
+        <script src="{% static 'sheets/js/common/shell.js' %}"></script>
+    </body>
+</html>

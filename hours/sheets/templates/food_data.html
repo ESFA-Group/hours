@@ -14,24 +14,22 @@
 <link rel="stylesheet" href="{% static 'sheets/css/templatesScripts/food_data.css' %}">
 {% endblock extra_css %}
 
+{% block wide %}1{% endblock wide %}
+{% block page_title %}Food Data{% endblock page_title %}
 {% block body %}
-<div class="container-fluid">
+<div>
     <div class="row mt-2">
         <div class="col col-6 col-md-4 col-lg-2">
             <strong>Year</strong>
             <div class="mt-1">
-                <select name="year" id="year" style="min-width: 180px;
-                                   border-radius: 5px;
-                                   height: 35px">
+                <select name="year" id="year" class="form-select" style="min-width: 180px;">
                 </select>
             </div>
         </div>
         <div class="col col-6 col-md-4 col-lg-2">
             <strong>Month</strong>
             <div class="mt-1">
-                <select name="month" id="month" style="min-width: 180px;
-                                   border-radius: 5px;
-                                   height: 35px">
+                <select name="month" id="month" class="form-select" style="min-width: 180px;">
                     {{ 1|render_month_options }}
                 </select>
             </div>
@@ -162,18 +160,14 @@
                         <div class="col-md-6 col-xxl-2">
                             <strong>Year</strong>
                             <div class="mt-1">
-                                <select name="modal_year" id="modal_year" style="min-width: 120px;
-                                                   border-radius: 5px;
-                                                   height: 35px">
+                                <select name="modal_year" id="modal_year" class="form-select" style="min-width: 120px;">
                                 </select>
                             </div>
                         </div>
                         <div class="col-md-6 col-xxl-2">
                             <strong>Month</strong>
                             <div class="mt-1">
-                                <select name="modal_month" id="modal_month" style="min-width: 120px;
-                                                   border-radius: 5px;
-                                                   height: 35px">
+                                <select name="modal_month" id="modal_month" class="form-select" style="min-width: 120px;">
                                     {{ None|render_month_options }}
                                 </select>
                             </div>
@@ -181,9 +175,7 @@
                         <div class="col-md-6 col-xxl-5">
                             <strong>Week</strong>
                             <div class="mt-1">
-                                <select name="modal_week" id="modal_week" style="min-width: 220px;
-                                                   border-radius: 5px;
-                                                   height: 35px">
+                                <select name="modal_week" id="modal_week" class="form-select" style="min-width: 220px;">
                                 </select>
                             </div>
                         </div>
@@ -202,9 +194,7 @@
                         <div class="col-md-6 col-xxl-5">
                             <strong>Day</strong>
                             <div class="mt-1">
-                                <select name="modal_day" id="modal_day" style="min-width: 220px;
-                                                   border-radius: 5px;
-                                                   height: 35px">
+                                <select name="modal_day" id="modal_day" class="form-select" style="min-width: 220px;">
                                     {% comment %} {{ 1|render_day_options }} {% endcomment %}
                                 </select>
                             </div>

@@ -27,16 +27,16 @@
 
 .user-item .hours-summary {
     font-variant-numeric: tabular-nums;
-    color: #495057;
+    color: var(--tk-muted);
 }
 
 .user-item .hours-summary b {
     font-weight: 600;
-    color: #212529;
+    color: var(--tk-text);
 }
 
 .user-item .hours-sep {
-    color: #adb5bd;
+    color: var(--tk-steel-300);
     margin: 0 2px;
 }
 
@@ -64,61 +64,21 @@
     font-variant-numeric: tabular-nums;
 }
 
-.hour-chip-remote {
-    background-color: #e7f1ff;
-    border-color: #b6d4fe;
-    color: #0a58ca;
+/* Chip and cell colours come from design-system tones (esfa.css). */
+.hour-chip {
+    background-color: var(--tone-soft, var(--tk-soft));
+    border-color: color-mix(in srgb, var(--tone, var(--tk-steel)) 30%, transparent);
+    color: var(--tone, var(--tk-steel));
 }
-
-.hour-chip-mission {
-    background-color: #ede7fb;
-    border-color: #d1c4ef;
-    color: #59359a;
-}
-
-.hour-chip-forget {
-    background-color: #fff3cd;
-    border-color: #ffe69c;
-    color: #8a6100;
-}
-
-.hour-chip-rest {
-    background-color: #f8d7da;
-    border-color: #f1aeb5;
-    color: #b02a37;
-}
-
-.hour-chip-payment {
-    background-color: #d1e7dd;
-    border-color: #a3cfbb;
-    color: #0a5c36;
-}
-
+.hour-chip-remote  { --tone: var(--tk-info);    --tone-soft: var(--tk-info-soft); }
+.hour-chip-mission { --tone: var(--tk-steel);   --tone-soft: var(--tk-soft); }
+.hour-chip-forget  { --tone: var(--tk-warn);    --tone-soft: var(--tk-warn-soft); }
+.hour-chip-rest    { --tone: var(--tk-danger);  --tone-soft: var(--tk-danger-soft); }
+.hour-chip-payment { --tone: var(--tk-ok);      --tone-soft: var(--tk-ok-soft); }
 /* Wage / Total (R) / Reward Base / Addition 3 -- one colour no hour chip uses. */
-.hour-chip-money {
-    background-color: #ffe5d0;
-    border-color: #fd9843;
-    color: #8a3a00;
-}
-
-.hour-chip-empty {
-    background-color: #f1f3f5;
-    border-color: #e0e3e7;
-    color: #868e96;
-    font-style: italic;
-}
-
-/* Keep the chips readable once a card is selected (blue) or flagged (amber). */
-.user-item.active .hours-summary,
-.user-item.active .hours-summary b,
-.user-item.active .hours-sep {
-    color: #fff;
-}
-
-.user-item.active .hour-chip {
-    background-color: rgba(255, 255, 255, 0.92);
-    border-color: rgba(255, 255, 255, 0.6);
-}
+.hour-chip-money   { --tone: var(--tk-primary); --tone-soft: var(--tk-nav-active); }
+.hour-chip-total   { --tone: var(--tk-text);    --tone-soft: var(--tk-soft); }
+.hour-chip-empty   { --tone: var(--tk-muted);   --tone-soft: var(--tk-soft); font-style: italic; }
 
 /* ---- Selected-sheet totals strip (right pane header) ---- */
 
@@ -127,30 +87,32 @@
     padding: 2px 9px;
 }
 
-.hour-chip-total {
-    background-color: #e9ecef;
-    border-color: #ced4da;
-    color: #343a40;
-}
-
 /* Non-zero Remote / Mission / Forget cells in the sheet grid (same hues as the chips). */
 #spreadsheet td.cell-remote {
-    background-color: #cfe2ff;
-    color: #0a58ca;
+    background-color: var(--tk-info-soft);
+    color: var(--tk-info);
     font-weight: 600;
 }
 
 #spreadsheet td.cell-mission {
-    background-color: #dccffa;
-    color: #59359a;
+    background-color: var(--tk-nav-active);
+    color: var(--tk-steel);
     font-weight: 600;
 }
 
 #spreadsheet td.cell-forget {
-    background-color: #ffe69c;
-    color: #8a6100;
+    background-color: var(--tk-warn-soft);
+    color: var(--tk-warn);
     font-weight: 600;
 }
+
+/* Approval queue cards: toned header instead of a solid colour bar */
+.tk-queue-head {
+    background: var(--tone-soft);
+    color: var(--tone);
+    border-bottom: 1px solid var(--tk-line);
+}
+.tk-queue-head h6 { color: inherit; font-weight: 700; }
 
 /* ---- Full-screen sheet (sheet_mobile.css): keep the header bar compact ---- */
 

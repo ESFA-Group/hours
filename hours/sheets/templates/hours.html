@@ -6,11 +6,10 @@
 <link rel="stylesheet" href="{% static 'sheets/css/jspreadsheet.css' %}">
 <link rel="stylesheet" href="{% static 'sheets/css/jspreadsheet.datatables.css' %}">
 <link rel="stylesheet" href="{% static 'sheets/css/jspreadsheet.theme.css' %}">
-<link rel="stylesheet" href="{% static 'sheets/css/spreadsheet_custom.css' %}">
 <link rel="stylesheet" href="{% static 'sheets/css/sheet_mobile.css' %}">
 <style>
     .redFont {
-        color: red;
+        color: var(--tk-danger);
     }
     .approval-status-card .status-line {
         display: flex;
@@ -19,7 +18,7 @@
     }
     /* Per-type breakdown under Working stats; colours match verify_panel.css chips. */
     .hours-breakdown {
-        border-top: 1px solid #dee2e6;
+        border-top: 1px solid var(--tk-line);
         padding-top: 8px;
         font-size: 0.9rem;
     }
@@ -29,14 +28,14 @@
         gap: 8px;
         padding: 3px 0 3px 8px;
         margin-bottom: 3px;
-        border-left: 3px solid #ced4da;
+        border-left: 3px solid var(--tk-line);
         font-variant-numeric: tabular-nums;
     }
     .hours-breakdown-row .hb-label {
         flex: 1;
     }
     .hours-breakdown-row .hb-days {
-        color: #868e96;
+        color: var(--tk-muted);
         font-size: 0.8rem;
     }
     .hours-breakdown-row .hb-value {
@@ -47,12 +46,12 @@
     .hours-breakdown-row.is-zero {
         opacity: 0.45;
     }
-    .hb-attendance { border-left-color: #198754; }
-    .hb-remote     { border-left-color: #0a58ca; }
-    .hb-mission    { border-left-color: #59359a; }
-    .hb-forget     { border-left-color: #cc9a06; }
-    .hb-rest       { border-left-color: #b02a37; }
-    .hb-rest .hb-value { color: #b02a37; }
+    .hb-attendance { border-left-color: var(--tk-ok); }
+    .hb-remote     { border-left-color: var(--tk-info); }
+    .hb-mission    { border-left-color: var(--tk-steel); }
+    .hb-forget     { border-left-color: var(--tk-warn); }
+    .hb-rest       { border-left-color: var(--tk-danger); }
+    .hb-rest .hb-value { color: var(--tk-danger); }
 
     /* Grid column: divider only when it sits beside the sidebar (lg+), not when stacked on phones. */
     .hours-grid-col {
@@ -60,8 +59,8 @@
     }
     @media (min-width: 992px) {
         .hours-grid-col {
-            border-left: 1px solid;
-            padding-left: 10px;
+            border-left: 1px solid var(--tk-line);
+            padding-left: 16px;
         }
     }
     .mobile-summary {
@@ -126,15 +125,17 @@
     }
 </style>
 {% endblock extra_css %}
+{% block wide %}1{% endblock wide %}
+{% block page_title %}Hours{% endblock page_title %}
 {% block body %}
 
-<div class="px-4">
+<div>
     <div id="sheet-warnings"></div>
     <div class="row">
 
         <div class="col col-12 col-lg-4 mt-2">
 
-            <div style="position: sticky; top: 10px;">
+            <div class="card tk-hours-side" style="position: sticky; top: 76px;">
                 <div class="d-flex justify-content-between" style="gap: 10px;">
                     <div class="flex-grow-1 text-center">
                         <strong>Year</strong>
@@ -155,7 +156,7 @@
                     <div class="flex-grow-1 text-center mt-4">
                         <input type="file" id="excelFileInput" style="display:none" accept=".xlsx,.xls"
                             onchange="handleExcelImport(event)">
-                        <button id="add-hour" class="btn btn-warning d-flex align-items-center justify-content-around">
+                        <button id="add-hour" class="btn btn-warning d-flex align-items-center justify-content-around gap-2">
                             <i id="add-hour-icon" class="fa fa-file-import"></i>
                             <div id="add-hour-spinner" class="spinner-border text-dark d-none">
                             </div>
@@ -164,7 +165,7 @@
                     </div>
                     {% endif %}
                     <div class="flex-grow-1 text-center mt-4">
-                        <button id="submit-month" class="btn btn-success" data-bs-toggle="modal"
+                        <button id="submit-month" class="btn btn-cta" data-bs-toggle="modal"
                             data-bs-target="#submitModal">
                             Submit
                         </button>
@@ -175,8 +176,7 @@
 
                 <strong>Add Projects</strong>
                 <div class="mt-2 d-flex justify-content-between">
-                    <select name="projects" id="projects" style="min-width: 200px;
-                                       border-radius: 5px">
+                    <select name="projects" id="projects" class="form-select me-2" style="min-width: 200px;">
                     </select>
                     <button id="add-project" class="btn btn-primary" style="width: 75px;">
                         Add
@@ -915,6 +915,9 @@
         const layout = {
             legend: { "orientation": "h" },
             margin: { l: 5, r: 5, b: 10, t: 10, pad: 0 },
+            paper_bgcolor: "rgba(0,0,0,0)",
+            plot_bgcolor: "rgba(0,0,0,0)",
+            font: { family: "Vazirmatn, Tahoma, sans-serif", color: getComputedStyle(document.body).color },
         };
 
         const config = { responsive: true };
@@ -935,7 +938,7 @@
             result.noProjects = true;
             return result;
         }
-        $(`.jexcel tbody td`).css({ "background-color": "white" });
+        $(`.jexcel tbody td`).css({ "background-color": "" });
 
         const today = new JDate().getDate();
         const month = new JDate().getMonth();
@@ -969,7 +972,7 @@
             if (needsDesc) result.missingDescDays.push(row["Day"]);
             if (forgetNoAttendance) result.forgetNoAttendanceDays.push(row["Day"]);
 
-            const bgcolor = (percentErr || needsDesc || forgetNoAttendance) ? "rgba(255, 50, 75, 0.1)" : "white";
+            const bgcolor = (percentErr || needsDesc || forgetNoAttendance) ? "rgba(255, 50, 75, 0.1)" : "";
             $(`.jexcel tbody tr`).eq(idx).find("td").css({ "background-color": bgcolor });
         });
 
@@ -1470,7 +1473,7 @@
                     cell.classList.add('desc-cell');
                 }
                 if (value == "Fri") {
-                    cell.style.color = 'red';
+                    cell.style.color = 'var(--tk-danger)';
                 }
             }
         });
@@ -1532,7 +1535,7 @@
                 let day = Number(row.cells[dayColumn].textContent);
 
                 if (holidays.includes(day)) {
-                    row.cells[weekDayColumn].style.color = 'red';
+                    row.cells[weekDayColumn].style.color = 'var(--tk-danger)';
                 }
             });
         }).catch(err => {

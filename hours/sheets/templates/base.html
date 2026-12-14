@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-wide="{% block wide %}{% endblock wide %}">
     {% load static %}
     <head>
         <meta charset="UTF-8">
@@ -7,53 +7,18 @@
               content="width=device-width, initial-scale=1.0, user-scalable=no">
         <meta http-equiv="X-UA-Compatible" content="ie=edge">
         <title>{{ request.resolver_match.url_name }}</title>
-        <link rel="icon" href="{% static 'sheets/picture/favicon.ico' %}">
         {% block main_css %}
             <link rel="stylesheet" href="{% static 'sheets/css/bootstrap.min.css' %}">
             <link rel="stylesheet" href="{% static 'sheets/css/jsuites.css' %}">
             <link rel="stylesheet"
                   href="{% static 'sheets/css/font-awesome-all.min.css' %}">
         {% endblock main_css %}
+        {% include "partials/tk_head.html" %}
 
         {% block extra_css %}
         {% endblock extra_css %}
 
         <style>
-        @font-face {
-            font-family: 'lato';
-            src: local('Lato'),
-                 url('{% static "sheets/fonts/Lato-Italic.ttf" %}');
-        }
-        @font-face {
-            font-family: 'IRAN-Sans';
-            src: local('IRANSans'),
-                 url('{% static "sheets/fonts/IRANSans-Regular.ttf" %}');
-
-        }
-        body{
-            font-family: 'Lato','IRAN-Sans';
-        }
-        :lang(fa) {
-            font-family: 'IRAN-Sans';
-            direction: rtl;
-        }
-        .logout{
-            color: rgba(255, 0, 0, 0.7);
-        }
-        .logout:hover{
-            color: red;
-        }
-        /* Chrome, Safari, Edge, Opera */
-        input::-webkit-outer-spin-button,
-        input::-webkit-inner-spin-button {
-            -webkit-appearance: none;
-            margin: 0;
-        }
-        /* Firefox */
-        input[type=number] {
-            -moz-appearance: textfield;
-            appearance: auto;
-        }
         /* jSuites toasts: always bottom-left, and never block the page.
            jsuites.css's phone rule (<=800px) adds top:0 + width:100% on top of the base bottom:0,
            which stretched the (transparent) wrapper over the whole screen at z-index 10000 and
@@ -84,7 +49,6 @@
             position: fixed;
             inset: 0;
             z-index: 999999;
-            background: rgba(255, 255, 255, 0.72);
             backdrop-filter: blur(2px);
             display: flex;
             align-items: center;
@@ -105,8 +69,6 @@
             min-width: 220px;
             padding: 24px 28px;
             border-radius: 14px;
-            background: #fff;
-            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.18);
             text-align: center;
         }
 
@@ -114,15 +76,13 @@
             width: 42px;
             height: 42px;
             margin: 0 auto 14px auto;
-            border: 4px solid #e9ecef;
-            border-top-color: #0d6efd;
+            border: 4px solid;
             border-radius: 50%;
             animation: globalLoaderSpin 0.8s linear infinite;
         }
 
         .global-page-loader__text {
             font-weight: 600;
-            color: #333;
         }
 
         body.global-page-loading {
@@ -146,7 +106,7 @@
         <script src="{% static 'esfa_eyes/js/utils/apiService.js' %}"></script>
     </head>
 
-    <body class="d-flex flex-column vh-100" style="letter-spacing: 0.5px;">
+    <body class="d-flex flex-column min-vh-100">
         <div id="global-page-loader" class="global-page-loader d-none" aria-hidden="true">
             <div class="global-page-loader__box">
                 <div class="global-page-loader__spinner"></div>
@@ -157,124 +117,99 @@
         </div>
 
         {% block navbar %}
-            <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-                <div class="container-fluid">
-                    <a class="navbar-brand" href="#">E<span style="color: red;">S</span>FA Hours</a>
-                    <button class="navbar-toggler"
-                            type="button"
-                            data-bs-toggle="collapse"
-                            data-bs-target="#navbarNavDropdown"
-                            aria-controls="navbarNavDropdown"
-                            aria-expanded="false"
-                            aria-label="Toggle navigation">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
-                    <div class="collapse navbar-collapse" id="navbarNavDropdown">
-                        <ul class="navbar-nav me-auto">
-                            <li class="nav-item">
-                                <a class="nav-link"
-                                   aria-current="page"
-                                   href="{% url 'sheets:home_page' %}">Home</a>
-                            </li>
-                            <li class="nav-item">
-                                {% url 'sheets:hours' as temp_url %}
-                                <a class="nav-link {% if request.path == temp_url %}active{% endif %}"
-                                   href="{% url 'sheets:hours' %}">Hours</a>
-                            </li>
-                            {% comment "hidden: food nav link" %}
-                            <li class="nav-item">
-                                {% url 'sheets:food_form' as temp_url %}
-                                <a class="nav-link {% if request.path == temp_url %}active{% endif %}"
-                                   href="{% url 'sheets:food_form' %}">Foods</a>
-                            </li>
-                            {% endcomment %}
-                            <li class="nav-item">
-                                {% url 'sheets:daily_report' as temp_url %}
-                                <a class="nav-link {% if request.path == temp_url %}active{% endif %}"
-                                   href="{% url 'sheets:daily_report' %}">Daily Report</a>
-                            </li>
-                            <li class="nav-item">
-                                {% url 'sheets:hours_info' as temp_url %}
-                                <a class="nav-link {% if request.path == temp_url %}active{% endif %}"
-                                   href="{% url 'sheets:hours_info' %}">Hours Info</a>
-                            </li>
-                            <li class="nav-item">
-                                {% url 'sheets:personal_info' as temp_url %}
-                                <a class="nav-link {% if request.path == temp_url %}active{% endif %}"
-                                   href="{% url 'sheets:personal_info' %}">Personal Info</a>
-                            </li>
-                            {% if request.user.is_ProjectReportManager %}
-                            <li class="nav-item">
-                                {% url 'sheets:reports' as temp_url %}
-                                <a class="nav-link {% if request.path == temp_url %}active{% endif %}"
-                                href="{% url 'sheets:reports' %}">Reports</a>
-                            </li>
-                            {% endif %}    
-                            {% if request.user.is_PaymentManager %}
-                                <li class="nav-item">
-                                    {% url 'sheets:payment' as temp_url %}
-                                    <a class="nav-link {% if request.path == temp_url %}active{% endif %}"
-                                    href="{% url 'sheets:payment' %}">Payments</a>
-                                </li>
-                            {% endif %}
-                            {% if request.user.is_HourVerifier or request.user.managed_as_level_1.exists or request.user.managed_as_level_2.exists %}
-                                <li class="nav-item">
-                                    {% url 'sheets:verify_hours' as temp_url %}
-                                    <a class="nav-link {% if request.path == temp_url %}active{% endif %}"
-                                        href="{% url 'sheets:verify_hours' %}">Verify Hours</a>
-                                </li>
-                            {% endif %}
-                            {% if request.user.is_SupremeHourVerifier %}
-                                <li class="nav-item">
-                                    {% url 'sheets:supreme_verify_hours' as temp_url %}
-                                    <a class="nav-link {% if request.path == temp_url %}active{% endif %}"
-                                        href="{% url 'sheets:supreme_verify_hours' %}">Supreme Verify Hours</a>
-                                </li>
-                            {% endif %}
-                            {% if request.user.is_staff %}
-                                <li class="nav-item">
-                                    <a class="nav-link" href="{% url 'admin:index' %}">Admin</a>
-                                </li>
-                            {% endif %}
-
-                            {% comment "hidden: food data nav link" %}
-                            {% if request.user.is_FoodManager %}
-                                <li class="nav-item">
-                                    {% url 'sheets:food_data' as temp_url %}
-                                    <a class="nav-link {% if request.path == temp_url %}active{% endif %}"
-                                    href="{% url 'sheets:food_data' %}">Food Data</a>
-                                </li>
-                            {% endif %}
-                            {% endcomment %}
-                            
-                            {% if request.user.is_MainReportManager or request.user.is_SubReportManager %}
-                                <li class="nav-item">
-                                    {% url 'sheets:daily_report_management' as temp_url %}
-                                    <a class="nav-link {% if request.path == temp_url %}active{% endif %}"
-                                    href="{% url 'sheets:daily_report_management' %}">Daily Report Management</a>
-                                </li>
-                            {% endif %}
-
-                            {% if request.user.is_superuser or request.user.is_FinancialManager or request.user.is_InternationalFinanceManager or request.user.is_InternationalSalesManager or request.user.is_ProductionManager or request.user.is_KavoshProductionManager or request.user.is_KiaProductionManager or request.user.is_FinancialManager_readonly or request.user.is_InternationalFinanceManager_readonly or request.user.is_InternationalSalesManager_readonly or request.user.is_ProductionManager_readonly or request.user.is_KiaProductionManager_readonly or request.user.is_KavoshProductionManager_readonly  or request.user.is_global_sales_viewer or request.user.is_detailed_sales_viewer or request.user.is_staff_info_viewer %}
-                                <li class="nav-item">
-                                    {% url 'esfa_eyes:Esfa Eyes Dashbord' as temp_url %}
-                                    <a class="nav-link {% if request.path == temp_url %}active{% endif %}"
-                                    href="{% url 'esfa_eyes:Esfa Eyes Dashbord' %}">Esfa Eyes</a>
-                                </li>
-                            {% endif %}
-                            
-                            <li class="nav-item">
-                                <a class="nav-link logout" href="{% url 'sheets:logout' %}">Logout</a>
-                            </li>
-                        </ul>
-                        <span class="navbar-text" style="color: cornsilk;">
-                            <span class="mx-3">{{ request.user.username }}</span>
-                            <span id="nav-date"></span>
-                        </span>
-                    </div>
+            <header class="tk-header">
+                <button type="button"
+                        class="btn btn-flat btn-round flex-none"
+                        data-tk-drawer-toggle
+                        aria-controls="tk-drawer"
+                        aria-label="Toggle navigation"
+                        title="Toggle navigation (Ctrl+Shift+S)">
+                    <i class="fa fa-bars"></i>
+                </button>
+                <div class="tk-crumbs">
+                    <a class="tk-brand" href="{% url 'sheets:home_page' %}">
+                        {% include "partials/tk_brand_mark.html" %}
+                        <span class="tk-brand-name">E<span class="tk-brand-s">S</span>FA Hours</span>
+                    </a>
+                    <span class="tk-crumb-sep tk-crumb-first" aria-hidden="true">›</span>
+                    <span class="tk-crumb tk-crumb-last">{% block page_title %}{% endblock page_title %}</span>
                 </div>
-            </nav>
+                <div class="tk-header-end">
+                    <span class="tk-date" id="nav-date"></span>
+                    <span class="tk-user"><i class="fa fa-circle-user"></i><span class="tk-user-name">{{ request.user.username }}</span></span>
+                    {% include "partials/tk_theme_toggle.html" %}
+                    <a class="btn btn-flat logout" href="{% url 'sheets:logout' %}" aria-label="Logout" title="Logout">
+                        <i class="fa fa-arrow-right-from-bracket"></i> <span class="tk-logout-text">Logout</span>
+                    </a>
+                </div>
+            </header>
         {% endblock navbar %}
+
+        <div class="tk-shell">
+            <aside class="offcanvas-lg offcanvas-start tk-drawer" tabindex="-1" id="tk-drawer" aria-label="Navigation">
+                <div class="offcanvas-header">
+                    <a class="tk-brand" href="{% url 'sheets:home_page' %}">
+                        {% include "partials/tk_brand_mark.html" %}
+                        <span class="tk-brand-name">E<span class="tk-brand-s">S</span>FA Hours</span>
+                    </a>
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tk-drawer" aria-label="Close"></button>
+                </div>
+                <nav class="offcanvas-body tk-nav">
+                    <div class="tk-nav-section">
+                        <div class="tk-nav-group">Main</div>
+                        {% url 'sheets:home_page' as temp_url %}
+                        <a class="{% if request.path == temp_url %}active{% endif %}" href="{{ temp_url }}" title="Home"><i class="fa fa-house"></i><span class="tk-nav-label">Home</span></a>
+                        {% url 'sheets:hours' as temp_url %}
+                        <a class="{% if request.path == temp_url %}active{% endif %}" href="{{ temp_url }}" title="Hours"><i class="fa fa-clock"></i><span class="tk-nav-label">Hours</span></a>
+                        {% comment "hidden: food nav link" %}
+                        {% url 'sheets:food_form' as temp_url %}
+                        <a class="{% if request.path == temp_url %}active{% endif %}" href="{{ temp_url }}" title="Foods"><i class="fa fa-utensils"></i><span class="tk-nav-label">Foods</span></a>
+                        {% endcomment %}
+                        {% url 'sheets:daily_report' as temp_url %}
+                        <a class="{% if request.path == temp_url %}active{% endif %}" href="{{ temp_url }}" title="Daily Report"><i class="fa fa-file-pen"></i><span class="tk-nav-label">Daily Report</span></a>
+                        {% url 'sheets:hours_info' as temp_url %}
+                        <a class="{% if request.path == temp_url %}active{% endif %}" href="{{ temp_url }}" title="Hours Info"><i class="fa fa-chart-line"></i><span class="tk-nav-label">Hours Info</span></a>
+                        {% url 'sheets:personal_info' as temp_url %}
+                        <a class="{% if request.path == temp_url %}active{% endif %}" href="{{ temp_url }}" title="Personal Info"><i class="fa fa-id-card"></i><span class="tk-nav-label">Personal Info</span></a>
+                    </div>
+                    <div class="tk-nav-section">
+                        <div class="tk-nav-group">Management</div>
+                        {% if request.user.is_ProjectReportManager %}
+                            {% url 'sheets:reports' as temp_url %}
+                            <a class="{% if request.path == temp_url %}active{% endif %}" href="{{ temp_url }}" title="Reports"><i class="fa fa-chart-column"></i><span class="tk-nav-label">Reports</span></a>
+                        {% endif %}
+                        {% if request.user.is_PaymentManager %}
+                            {% url 'sheets:payment' as temp_url %}
+                            <a class="{% if request.path == temp_url %}active{% endif %}" href="{{ temp_url }}" title="Payments"><i class="fa fa-money-bill-wave"></i><span class="tk-nav-label">Payments</span></a>
+                        {% endif %}
+                        {% if request.user.is_HourVerifier or request.user.managed_as_level_1.exists or request.user.managed_as_level_2.exists %}
+                            {% url 'sheets:verify_hours' as temp_url %}
+                            <a class="{% if request.path == temp_url %}active{% endif %}" href="{{ temp_url }}" title="Verify Hours"><i class="fa fa-check-double"></i><span class="tk-nav-label">Verify Hours</span></a>
+                        {% endif %}
+                        {% if request.user.is_SupremeHourVerifier %}
+                            {% url 'sheets:supreme_verify_hours' as temp_url %}
+                            <a class="{% if request.path == temp_url %}active{% endif %}" href="{{ temp_url }}" title="Supreme Verify Hours"><i class="fa fa-user-shield"></i><span class="tk-nav-label">Supreme Verify Hours</span></a>
+                        {% endif %}
+                        {% comment "hidden: food data nav link" %}
+                        {% if request.user.is_FoodManager %}
+                            {% url 'sheets:food_data' as temp_url %}
+                            <a class="{% if request.path == temp_url %}active{% endif %}" href="{{ temp_url }}" title="Food Data"><i class="fa fa-utensils"></i><span class="tk-nav-label">Food Data</span></a>
+                        {% endif %}
+                        {% endcomment %}
+                        {% if request.user.is_MainReportManager or request.user.is_SubReportManager %}
+                            {% url 'sheets:daily_report_management' as temp_url %}
+                            <a class="{% if request.path == temp_url %}active{% endif %}" href="{{ temp_url }}" title="Daily Report Management"><i class="fa fa-clipboard-list"></i><span class="tk-nav-label">Daily Report Management</span></a>
+                        {% endif %}
+                        {% if request.user.is_superuser or request.user.is_FinancialManager or request.user.is_InternationalFinanceManager or request.user.is_InternationalSalesManager or request.user.is_ProductionManager or request.user.is_KavoshProductionManager or request.user.is_KiaProductionManager or request.user.is_FinancialManager_readonly or request.user.is_InternationalFinanceManager_readonly or request.user.is_InternationalSalesManager_readonly or request.user.is_ProductionManager_readonly or request.user.is_KiaProductionManager_readonly or request.user.is_KavoshProductionManager_readonly  or request.user.is_global_sales_viewer or request.user.is_detailed_sales_viewer or request.user.is_staff_info_viewer %}
+                            {% url 'esfa_eyes:Esfa Eyes Dashbord' as temp_url %}
+                            <a class="{% if request.path == temp_url %}active{% endif %}" href="{{ temp_url }}" title="Esfa Eyes"><i class="fa fa-eye"></i><span class="tk-nav-label">Esfa Eyes</span></a>
+                        {% endif %}
+                        {% if request.user.is_staff %}
+                            <a href="{% url 'admin:index' %}" title="Admin"><i class="fa fa-screwdriver-wrench"></i><span class="tk-nav-label">Admin</span></a>
+                        {% endif %}
+                    </div>
+                </nav>
+            </aside>
 
         <script>
             window.START_YEAR = 1401;
@@ -312,15 +247,31 @@
 
             function writeDate(){
                 const [y, m, d] = getToday();
-                const weekday = new Date().toLocaleString('en-us', {weekday: 'short'});
-                $("#nav-date").text(`${weekday}.\u00A0\u00A0|\u00A0\u00A0${y}/${m}/${d}`);
+                const weekday = new Date().toLocaleString('fa-IR', {weekday: 'long'});
+                $("#nav-date, .tk-today").html(`<span lang="fa">${weekday}</span>\u00A0\u00A0|\u00A0\u00A0<span class="num">${y}/${m}/${d}</span>`);
             }
-            writeDate();
+            $(writeDate);
         </script>
 
-        {% block body %}
-        {% endblock body %}
+            <main class="tk-page">
+                {% block body %}
+                {% endblock body %}
+            </main>
+        </div>
 
+        <nav class="tk-bottom-nav" aria-label="Quick navigation">
+            {% url 'sheets:home_page' as temp_url %}
+            <a class="{% if request.path == temp_url %}active{% endif %}" href="{{ temp_url }}" aria-label="Home" title="Home"><i class="fa fa-house"></i></a>
+            {% url 'sheets:hours' as temp_url %}
+            <a class="{% if request.path == temp_url %}active{% endif %}" href="{{ temp_url }}" aria-label="Hours" title="Hours"><i class="fa fa-clock"></i></a>
+            {% url 'sheets:daily_report' as temp_url %}
+            <a class="{% if request.path == temp_url %}active{% endif %}" href="{{ temp_url }}" aria-label="Daily Report" title="Daily Report"><i class="fa fa-file-pen"></i></a>
+            {% url 'sheets:hours_info' as temp_url %}
+            <a class="{% if request.path == temp_url %}active{% endif %}" href="{{ temp_url }}" aria-label="Hours Info" title="Hours Info"><i class="fa fa-chart-line"></i></a>
+            {% url 'sheets:personal_info' as temp_url %}
+            <a class="{% if request.path == temp_url %}active{% endif %}" href="{{ temp_url }}" aria-label="Personal Info" title="Personal Info"><i class="fa fa-id-card"></i></a>
+        </nav>
+        <script src="{% static 'sheets/js/common/shell.js' %}"></script>
 
     </body>
 </html>

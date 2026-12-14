@@ -1,0 +1,16 @@
+{% load static %}
+<meta name="theme-color" content="#04283C">
+<link rel="icon" href="{% static 'sheets/picture/favicon.ico' %}" sizes="any">
+<link rel="icon" href="{% static 'sheets/picture/favicon.svg' %}" type="image/svg+xml">
+<link rel="preload" href="{% static 'sheets/fonts/Vazirmatn-Regular.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{% static 'sheets/css/esfa.css' %}">
+{# Applied before first paint so the page never flashes the wrong theme or drawer width. #}
+<script>
+    (function () {
+        var d = document.documentElement, t = null, m = null;
+        try { t = localStorage.getItem("tk-theme"); m = localStorage.getItem("tk-mini"); } catch (e) {}
+        if (t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)) d.setAttribute("data-bs-theme", "dark");
+        if (m === "1" || (m === null && d.getAttribute("data-wide") === "1")) d.classList.add("tk-mini");
+    })();
+</script>
+<style>html[data-bs-theme=dark] { background: #0d1820; }</style>

@@ -8,8 +8,8 @@
     <link rel="stylesheet"
           href="{% static 'sheets/css/bootstrap-editable.css' %}">
     <style>
-    th, td{
-        border: 2px solid black !important;
+    #payment-table th, #payment-table td {
+        border: 1px solid var(--tk-line) !important;
     }
     /* compact payment-status dropdown so labels like "Only Complementary" fit */
     #payment-table select.form-select {
@@ -28,18 +28,18 @@
     }
     </style>
 {% endblock extra_css %}
+{% block wide %}1{% endblock wide %}
+{% block page_title %}Payments{% endblock page_title %}
 
 {% block body %}
-    <div class="container-fluid">
-        <div class="row mt-2">
+    <div>
+        <div class="card p-3 pb-4 mb-3">
+        <div class="row">
             <div class="col col-6 col-md-4 col-lg-3">
                 <strong>Year</strong>
                 <div class="mt-1">
                     <select name="year"
-                            id="year"
-                            style="min-width: 180px;
-                                   border-radius: 5px;
-                                   height: 35px">
+                            id="year" class="form-select" style="min-width: 180px;">
                     </select>
                 </div>
             </div>
@@ -47,10 +47,7 @@
                 <strong>Month</strong>
                 <div class="mt-1">
                     <select name="month"
-                            id="month"
-                            style="min-width: 180px;
-                                   border-radius: 5px;
-                                   height: 35px">
+                            id="month" class="form-select" style="min-width: 180px;">
                         {{ 1|render_month_options }}
                     </select>
             </div>
@@ -84,18 +81,14 @@
             </div>
         </div>
 
-        <br/>
-        <hr>
+        <hr class="my-4">
 
         <div class="row">
             <div class="col col-6 col-md-4 col-lg-2">
                 <strong>Payment Method</strong>
                 <div class="mt-1">
                     <select name="paymentMethod"
-                            id="paymentMethod"
-                            style="min-width: 180px;
-                                   border-radius: 5px;
-                                   height: 35px">
+                            id="paymentMethod" class="form-select" style="min-width: 180px;">
                         <option value="SN">
                             SHEBA number
                         </option>
@@ -109,10 +102,7 @@
                 <strong>Payment Type</strong>
                 <div class="mt-1">
                     <select name="paymentType"
-                            id="paymentType"
-                            style="min-width: 180px;
-                                   border-radius: 5px;
-                                   height: 35px">
+                            id="paymentType" class="form-select" style="min-width: 180px;">
                         <option value="base">
                             Base payment
                         </option>
@@ -164,7 +154,7 @@
             </div>
         </div>
 
-        <br>
+        </div>
 
         <table id="payment-table"
                data-click-to-select="true"
@@ -174,7 +164,7 @@
                style="table-layout: fixed;
                       text-align: center;
                       min-width: 2700px">
-            <thead class="table-success">
+            <thead class="table-light">
                 <tr>
                     <th scope="col"
                         data-field="state"
@@ -465,7 +455,7 @@
     }
 
     function colorMoneyFormatter(value){
-        const color = value < 0? 'red': 'black';
+        const color = value < 0? 'var(--tk-danger)': 'var(--tk-text)';
         return `<span style="color: ${color};">${moneyFormat(value)}</span>`
     }
 

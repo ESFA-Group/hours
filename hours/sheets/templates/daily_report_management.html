@@ -5,25 +5,23 @@
 {% block extra_css %}
     <link rel="stylesheet" href="{% static 'sheets/css/templatesScripts/daily_report_management.css' %}">
 {% endblock extra_css %}
+{% block wide %}1{% endblock wide %}
+{% block page_title %}Daily Report Management{% endblock page_title %}
 
 {% block body %}
-    <div class="container-fluid">
-        <div class="row mt-2">
+    <div class="card p-3">
+        <div class="row">
             <div class="col col-6 col-md-4 col-lg-2">
                 <strong>Year</strong>
                 <div class="mt-1">
-                    <select name="year" id="year" style="min-width: 180px;
-                                    border-radius: 5px;
-                                    height: 35px">
+                    <select name="year" id="year" class="form-select" style="min-width: 180px;">
                     </select>
                 </div>
             </div>
             <div class="col col-6 col-md-4 col-lg-2">
                 <strong>Month</strong>
                 <div class="mt-1">
-                    <select name="month" id="month" style="min-width: 180px;
-                                    border-radius: 5px;
-                                    height: 35px">
+                    <select name="month" id="month" class="form-select" style="min-width: 180px;">
                         {{ 1|render_month_options }}
                     </select>
                 </div>
@@ -53,14 +51,11 @@
         </div>
     </div>
 
-    <br>
-    <hr>
-
-    <div class="container mt-5">
+    <div>
         <div class="row">
             <!-- User list section -->
             <div class="col-md-3">
-                <div class="card shadow mb-4">
+                <div class="card mb-4" style="position: sticky; top: 76px;">
                     <div class="card-body">
                         <h5 class="card-title fw-bold">Select User</h5>
                         <ul class="list-group" id="userList">

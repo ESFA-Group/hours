@@ -280,7 +280,7 @@ function constructTable(data) {
 		tableHeight: SheetMobile.tableHeight("150vh"),
 		tableWidth: "100%",
 		updateTable: function (el, cell, x, y, source, value, id) {
-			if (value == "Fri") cell.style.color = 'red';
+			if (value == "Fri") cell.style.color = 'var(--tk-danger)';
 			// Make non-zero Remote / Mission / Forget cells stand out.
 			const highlightCls = HIGHLIGHT_CELL_CLASSES[x];
 			if (highlightCls) {
@@ -303,7 +303,7 @@ function constructTable(data) {
 			let day = Number(row.cells[dayColumn].textContent);
 
 			if (holidays.includes(day)) {
-				row.cells[weekDayColumn].style.color = 'red';
+				row.cells[weekDayColumn].style.color = 'var(--tk-danger)';
 			}
 		});
 	}).catch(err => {

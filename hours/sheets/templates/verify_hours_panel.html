@@ -6,16 +6,17 @@
 <link rel="stylesheet" href="{% static 'sheets/css/jspreadsheet.css' %}">
 <link rel="stylesheet" href="{% static 'sheets/css/jspreadsheet.datatables.css' %}">
 <link rel="stylesheet" href="{% static 'sheets/css/jspreadsheet.theme.css' %}">
-<link rel="stylesheet" href="{% static 'sheets/css/spreadsheet_custom.css' %}">
 <link rel="stylesheet" href="{% static 'sheets/css/sheet_mobile.css' %}">
 <link rel="stylesheet" href="{% static 'sheets/css/verify_panel.css' %}">
 {% endblock extra_css %}
+{% block wide %}1{% endblock wide %}
+{% block page_title %}Verify Hours{% endblock page_title %}
 {% block body %}
 
-<div class="px-4" dir="ltr">
+<div dir="ltr">
     <div class="row">
         <div class="col col-12 col-lg-3 mt-2">
-            <div style="position: sticky; top: 10px;">
+            <div style="position: sticky; top: 76px;">
                 <div class="d-flex justify-content-between mb-3" style="gap: 10px;">
                     <div class="flex-grow-1 text-center">
                         <strong>Year</strong>
@@ -42,7 +43,7 @@
                 </div>
 
                 <div class="card mb-3">
-                    <div class="card-header bg-danger text-white">
+                    <div class="card-header tk-queue-head tk-tone-danger">
                         <h6 class="mb-0"><span id="current-queue-title">Needs your approval</span> (<span id="current-queue-count">0</span>)</h6>
                     </div>
                     <ul class="list-group list-group-flush approval-section-list" id="current-queue-list">
@@ -51,7 +52,7 @@
                 </div>
 
                 <div class="card mb-3">
-                    <div class="card-header bg-secondary text-white">
+                    <div class="card-header tk-queue-head tk-tone-neutral">
                         <h6 class="mb-0"><span id="other-title">Other / not ready</span> (<span id="other-count">0</span>)</h6>
                     </div>
                     <ul class="list-group list-group-flush approval-section-list" id="other-list">
@@ -60,7 +61,7 @@
                 </div>
 
                 <div class="card mb-3">
-                    <div class="card-header bg-info text-white">
+                    <div class="card-header tk-queue-head tk-tone-info">
                         <h6 class="mb-0"><span id="unsubmitted-title">Unsubmitted</span> (<span id="unsubmitted-count">0</span>)</h6>
                     </div>
                     <ul class="list-group list-group-flush approval-section-list" id="unsubmitted-list">
@@ -69,7 +70,7 @@
                 </div>
 
                 <div class="card">
-                    <div class="card-header bg-success text-white">
+                    <div class="card-header tk-queue-head tk-tone-success">
                         <h6 class="mb-0"><span id="approved-title">Approved by you</span> (<span id="approved-count">0</span>)</h6>
                     </div>
                     <ul class="list-group list-group-flush approval-section-list" id="approved-list">
@@ -99,7 +100,7 @@
             <div id="sheet-warnings"></div>
 
             <div id="comments-card" class="card mb-3 d-none">
-                <div class="card-header">Internal manager comments</div>
+                <div class="card-header tk-section-head"><i class="fa fa-comments"></i><span class="tk-title">Internal manager comments</span></div>
                 <div class="card-body">
                     <div class="row">
                         <div class="col col-12 col-lg-6 mb-2">

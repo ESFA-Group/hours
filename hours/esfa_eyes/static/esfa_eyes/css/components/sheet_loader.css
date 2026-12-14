@@ -6,16 +6,17 @@
 /* ==================== Base Component ==================== */
 
 .sheet-loader-component {
-	border-radius: 12px;
+	border-radius: var(--tk-r);
 	overflow: hidden;
-	background: white;
+	background: var(--tk-card);
+	border: 1px solid var(--tk-line);
 	margin-bottom: 1rem;
-	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+	box-shadow: var(--tk-shadow-1);
 	transition: box-shadow 0.2s ease;
 }
 
 .sheet-loader-component:hover {
-	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+	box-shadow: var(--tk-shadow-2);
 }
 
 /* ==================== Header Bar ==================== */
@@ -25,8 +26,8 @@
 	justify-content: space-between;
 	align-items: center;
 	padding: 0.75rem 1rem;
-	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-	color: white;
+	background: linear-gradient(120deg, var(--tk-navy) 0%, var(--tk-navy-700) 55%, var(--tk-navy-500) 100%);
+	color: var(--tk-white);
 }
 
 .sheet-title {
@@ -54,7 +55,7 @@
 	border: none;
 	border-radius: 8px;
 	background: rgba(255, 255, 255, 0.15);
-	color: white;
+	color: var(--tk-white);
 	cursor: pointer;
 	transition: all 0.2s ease;
 	backdrop-filter: blur(4px);
@@ -86,7 +87,7 @@
 .sheet-content {
 	overflow: hidden;
 	transition: height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-	background: #fafafa;
+	background: var(--tk-soft);
 }
 
 .sheet-iframe-wrapper {
@@ -106,7 +107,7 @@
 
 .sheet-loader {
 	padding: 2rem;
-	color: #6c757d;
+	color: var(--tk-muted);
 	font-size: 0.9rem;
 }
 
@@ -172,7 +173,7 @@ body.sheet-fullscreen-active {
 .sheet-loader-component.sheet-fullscreen-mode .sheet-content {
 	flex: 1;
 	height: auto !important;
-	background: white;
+	background: var(--tk-card);
 }
 
 .sheet-loader-component.sheet-fullscreen-mode .sheet-iframe-wrapper {

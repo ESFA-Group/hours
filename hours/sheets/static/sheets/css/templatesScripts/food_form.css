@@ -22,5 +22,5 @@ table{
 }
 
 .holiday-row{
-    color: red;
+    color: var(--tk-danger);
 }

@@ -1,187 +1,118 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block extra_css %}
-    <style>
-        body {
-            /* background-color: #5b6467;
-        background-image: linear-gradient(315deg, #5b6467 0%, #8b939a 59%); */
-            min-height: 100vh;
-            background-color: #c2b6b6;
-            background-image: linear-gradient(315deg, #c2b6b6 0%, #576574 74%);
-        }
-
-        .card-container {
-            display: flex;
-            justify-content: center;
-        }
-
-        .card-link {
-            color: black;
-            text-decoration: none;
-        }
-
-        .card-link:hover {
-            color: black;
-            transition: all 0.01s ease-in;
-        }
-
-        .card {
-            background-color: #e0e4ee;
-        }
-
-        .home-page {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding-top: 1.5rem;
-            padding-bottom: 1.5rem;
-        }
-
-        .home-title {
-            font-weight: bold;
-            font-size: clamp(3rem, 10vh, 5em);
-            text-align: center;
-            margin-bottom: clamp(1.5rem, 7vh, 4rem);
-        }
-
-        .home-cards {
-            display: grid;
-            grid-template-columns: repeat(2, 19rem);
-            gap: 1rem;
-            justify-content: center;
-        }
-
-        @media (max-width: 700px) {
-            .home-cards {
-                grid-template-columns: minmax(0, 19rem);
-            }
-        }
-
-        .home-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 0.5rem;
-            max-width: 52rem;
-            margin-top: clamp(1.5rem, 5vh, 3rem);
-        }
-
-        .home-buttons .btn {
-            min-width: 150px;
-        }
-
-        .card:hover {
-            background-color: #bcc5db;
-            transition: all 0.1s ease-in;
-        }    
-    </style>
-{% endblock extra_css %}
-
-{% block navbar %}
-{% endblock navbar %}
+{% block page_title %}Home{% endblock page_title %}
 
 {% block body %}
-    <div class="container home-page">
-        <div class="d-flex flex-column justify-content-center align-items-center">
-            <h1 class="home-title">
-                E<span style="color: red">S</span>FA Hours
-            </h1>
+    <div class="tk-hero" data-tk-waves='{"n": 18, "width": 1200, "height": 260, "fit": "slice"}'>
+        <h1 class="tk-hero-title">E<span class="tk-brand-s">S</span>FA Hours</h1>
+        <div class="tk-hero-sub tk-today"></div>
+    </div>
 
-            <div class="home-cards">
-                <a href="{% url 'sheets:hours' %}" class="card-link">
-                    <div class="card h-100">
-                        <div class="card-body">
-                            <h5 class="card-title">My Hours</h5>
-                            <p class="card-text">Edit your hours</p>
-                        </div>
-                    </div>
-                </a>
-                {% comment "hidden: food card" %}
-                <a href="{% url 'sheets:food_form' %}" class="card-link">
-                    <div class="card h-100">
-                        <div class="card-body">
-                            <h5 class="card-title">Food</h5>
-                            <p class="card-text">Get food delivered</p>
-                        </div>
-                    </div>
-                </a>
-                {% endcomment %}
-                <a href="{% url 'sheets:daily_report' %}" class="card-link">
-                    <div class="card h-100">
-                        <div class="card-body">
-                            <h5 class="card-title">Report</h5>
-                            <p class="card-text">Daily report</p>
-                        </div>
-                    </div>
-                </a>
-                <a href="{% url 'sheets:hours_info' %}" class="card-link">
-                    <div class="card h-100">
-                        <div class="card-body">
-                            <h5 class="card-title">Info</h5>
-                            <p class="card-text">Information about hours in E<span style="color: red;">S</span>FA</p>
-                        </div>
-                    </div>
-                </a>
-                <a href="{% url 'sheets:personal_info' %}" class="card-link">
-                    <div class="card h-100">
-                        <div class="card-body">
-                            <h5 class="card-title">Personal Info</h5>
-                            <p class="card-text">Your personal information</p>
-                        </div>
-                    </div>
-                </a>
+    <div class="tk-actions-grid">
+        <a href="{% url 'sheets:hours' %}" class="card tk-action tk-cta" style="--i:0">
+            <div class="tk-action-icon"><i class="fa fa-clock"></i></div>
+            <div>
+                <h5 class="tk-title">My Hours</h5>
+                <div class="tk-muted">Edit your hours</div>
             </div>
+            <i class="fa fa-arrow-right tk-arrow"></i>
+        </a>
+        {% comment "hidden: food card" %}
+        <a href="{% url 'sheets:food_form' %}" class="card tk-action">
+            <div class="tk-action-icon"><i class="fa fa-utensils"></i></div>
+            <div>
+                <h5 class="tk-title">Food</h5>
+                <div class="tk-muted">Get food delivered</div>
+            </div>
+            <i class="fa fa-arrow-right tk-arrow"></i>
+        </a>
+        {% endcomment %}
+        <a href="{% url 'sheets:daily_report' %}" class="card tk-action" style="--i:1">
+            <div class="tk-action-icon"><i class="fa fa-file-pen"></i></div>
+            <div>
+                <h5 class="tk-title">Report</h5>
+                <div class="tk-muted">Daily report</div>
+            </div>
+            <i class="fa fa-arrow-right tk-arrow"></i>
+        </a>
+        <a href="{% url 'sheets:hours_info' %}" class="card tk-action" style="--i:2">
+            <div class="tk-action-icon"><i class="fa fa-chart-line"></i></div>
+            <div>
+                <h5 class="tk-title">Info</h5>
+                <div class="tk-muted">Information about hours in E<span class="tk-brand-s">S</span>FA</div>
+            </div>
+            <i class="fa fa-arrow-right tk-arrow"></i>
+        </a>
+        <a href="{% url 'sheets:personal_info' %}" class="card tk-action" style="--i:3">
+            <div class="tk-action-icon"><i class="fa fa-id-card"></i></div>
+            <div>
+                <h5 class="tk-title">Personal Info</h5>
+                <div class="tk-muted">Your personal information</div>
+            </div>
+            <i class="fa fa-arrow-right tk-arrow"></i>
+        </a>
+    </div>
 
-            <!-- admin access -->
-            <div class="home-buttons">
-                {% if request.user.is_staff %}
-                    <a class="btn btn-primary"
-                    href="{% url 'admin:index' %}"
-                    >Admin Panel</a>
-                {% endif %}
-                {% if request.user.is_ProjectReportManager %}
-                    <a class="btn btn-success"
-                    href="{% url 'sheets:reports' %}"
-                    >Reports</a>
-                {% endif %}
-                {% if request.user.is_PaymentManager %}           
-                    <a class="btn btn-danger"
-                    href="{% url 'sheets:payment' %}"
-                    >Payments</a>
-                {% endif %}
-                {% if request.user.is_HourVerifier%}
-                    <a class="btn"
-                    href="{% url 'sheets:verify_hours' %}"
-                    style="background-color: #ff7b25; border-color: #ff7b25; color: white;"
-                    >Verify Hours</a>
-                {% endif %}
-                {% if request.user.is_SupremeHourVerifier %}
-                    <a class="btn"
-                    href="{% url 'sheets:supreme_verify_hours' %}"
-                    style="background-color: #d0590a; border-color: #d0590a; color: white;"
-                    >Supreme Verify Hours</a>
-                {% endif %}
-                {% comment "hidden: food data button" %}
-                {% if request.user.is_FoodManager %}
-                    <a class="btn btn-info"
-                    href="{% url 'sheets:food_data' %}"
-                    >Food Data</a>
-                {% endif %}
-                {% endcomment %}
-                {% if request.user.is_MainReportManager or request.user.is_SubReportManager %}
-                    <a class="btn btn-warning"
-                    href="{% url 'sheets:daily_report_management' %}"
-                    >Daily report management</a>
-                {% endif %}
-                {% if request.user.is_superuser or request.user.is_FinancialManager or request.user.is_InternationalFinanceManager or request.user.is_InternationalSalesManager or request.user.is_ProductionManager or request.user.is_KavoshProductionManager or request.user.is_KiaProductionManager or request.user.is_FinancialManager_readonly or request.user.is_InternationalFinanceManager_readonly or request.user.is_InternationalSalesManager_readonly or request.user.is_ProductionManager_readonly or request.user.is_KiaProductionManager_readonly or request.user.is_KavoshProductionManager_readonly  or request.user.is_global_sales_viewer or request.user.is_detailed_sales_viewer or request.user.is_staff_info_viewer %}
-                    <a class="btn btn-info"
-                    href="{% url 'esfa_eyes:Esfa Eyes Dashbord' %}"
-                    style="background-color: #7e4eb0; border-color: #7e4eb0; color: white;"
-                    >Esfa Eyes</a>
-                {% endif %}
-            </div>
-        </div>
+    <!-- admin access -->
+    <div class="tk-actions-grid tk-actions-grid-sm">
+        {% if request.user.is_staff %}
+            <a class="card tk-action" href="{% url 'admin:index' %}">
+                <div class="tk-action-icon"><i class="fa fa-screwdriver-wrench"></i></div>
+                <h5 class="tk-title">Admin Panel</h5>
+                <i class="fa fa-arrow-right tk-arrow"></i>
+            </a>
+        {% endif %}
+        {% if request.user.is_ProjectReportManager %}
+            <a class="card tk-action" href="{% url 'sheets:reports' %}">
+                <div class="tk-action-icon"><i class="fa fa-chart-column"></i></div>
+                <h5 class="tk-title">Reports</h5>
+                <i class="fa fa-arrow-right tk-arrow"></i>
+            </a>
+        {% endif %}
+        {% if request.user.is_PaymentManager %}
+            <a class="card tk-action" href="{% url 'sheets:payment' %}">
+                <div class="tk-action-icon"><i class="fa fa-money-bill-wave"></i></div>
+                <h5 class="tk-title">Payments</h5>
+                <i class="fa fa-arrow-right tk-arrow"></i>
+            </a>
+        {% endif %}
+        {% if request.user.is_HourVerifier %}
+            <a class="card tk-action" href="{% url 'sheets:verify_hours' %}">
+                <div class="tk-action-icon"><i class="fa fa-check-double"></i></div>
+                <h5 class="tk-title">Verify Hours</h5>
+                <i class="fa fa-arrow-right tk-arrow"></i>
+            </a>
+        {% endif %}
+        {% if request.user.is_SupremeHourVerifier %}
+            <a class="card tk-action" href="{% url 'sheets:supreme_verify_hours' %}">
+                <div class="tk-action-icon"><i class="fa fa-user-shield"></i></div>
+                <h5 class="tk-title">Supreme Verify Hours</h5>
+                <i class="fa fa-arrow-right tk-arrow"></i>
+            </a>
+        {% endif %}
+        {% comment "hidden: food data button" %}
+        {% if request.user.is_FoodManager %}
+            <a class="card tk-action" href="{% url 'sheets:food_data' %}">
+                <div class="tk-action-icon"><i class="fa fa-utensils"></i></div>
+                <h5 class="tk-title">Food Data</h5>
+                <i class="fa fa-arrow-right tk-arrow"></i>
+            </a>
+        {% endif %}
+        {% endcomment %}
+        {% if request.user.is_MainReportManager or request.user.is_SubReportManager %}
+            <a class="card tk-action" href="{% url 'sheets:daily_report_management' %}">
+                <div class="tk-action-icon"><i class="fa fa-clipboard-list"></i></div>
+                <h5 class="tk-title">Daily report management</h5>
+                <i class="fa fa-arrow-right tk-arrow"></i>
+            </a>
+        {% endif %}
+        {% if request.user.is_superuser or request.user.is_FinancialManager or request.user.is_InternationalFinanceManager or request.user.is_InternationalSalesManager or request.user.is_ProductionManager or request.user.is_KavoshProductionManager or request.user.is_KiaProductionManager or request.user.is_FinancialManager_readonly or request.user.is_InternationalFinanceManager_readonly or request.user.is_InternationalSalesManager_readonly or request.user.is_ProductionManager_readonly or request.user.is_KiaProductionManager_readonly or request.user.is_KavoshProductionManager_readonly  or request.user.is_global_sales_viewer or request.user.is_detailed_sales_viewer or request.user.is_staff_info_viewer %}
+            <a class="card tk-action" href="{% url 'esfa_eyes:Esfa Eyes Dashbord' %}">
+                <div class="tk-action-icon"><i class="fa fa-eye"></i></div>
+                <h5 class="tk-title">Esfa Eyes</h5>
+                <i class="fa fa-arrow-right tk-arrow"></i>
+            </a>
+        {% endif %}
     </div>
 {% endblock body %}

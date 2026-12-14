@@ -263,7 +263,7 @@ async function renderSheet(food_data) {
 		tableHeight: "150%",
 		updateTable: function (el, cell, x, y, source, value, id) {
 			if (value == "Fri") {
-				cell.style.color = 'red';
+				cell.style.color = 'var(--tk-danger)';
 			}
 		}
 	});

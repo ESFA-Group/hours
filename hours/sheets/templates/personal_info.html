@@ -1,22 +1,22 @@
 {% extends "base.html" %}
 {% load static %}
 
+{% block page_title %}Personal Info{% endblock page_title %}
 {% block body %}
 
-    <div class="container-fluid mt-3">
+    <div class="d-flex flex-column gap-3">
 
         {% if submitted %}
-            <div class="bg-success-subtle border border-success rounded p-2 d-flex justify-content-center">
-                <span class="fw-bold fs-4 text-success">Form submitted successfully</span>
+            <div class="tk-alert tk-tone-success" role="status">
+                <i class="fa fa-circle-check"></i>
+                <span class="fw-bold">Form submitted successfully</span>
             </div>
-            <br>
         {% endif %}
 
-        <div class="d-flex justify-content-center mb-1">
-            <h3>
-                User Information Form
-            </h3>
-        </div>
+        <div class="card p-3 p-md-4">
+        <h3 class="tk-page-title mb-3">
+            User Information Form
+        </h3>
 
         <form class="needs-validation"
               action="{% url 'sheets:personal_info' %}"
@@ -25,7 +25,7 @@
               novalidate>
             {% csrf_token %}
             <input type="hidden" name="saveUserData" value="true">
-            <h5 class="bg-primary-subtle border border-primary rounded px-3 py-2">
+            <h5 class="tk-form-heading">
                 Personal Information
             </h5>
 
@@ -226,9 +226,8 @@
                 </div>
             </div>
 
-            <br>
 
-            <h5 class="bg-primary-subtle border border-primary rounded px-3 py-2">
+            <h5 class="tk-form-heading">
                 Bank Information
             </h5>
 
@@ -305,9 +304,8 @@
                     </div>
                 </div>
             </div>
-            <br>
 
-            <h5 class="bg-primary-subtle border border-primary rounded px-3 py-2 br-2">
+            <h5 class="tk-form-heading">
                 Documents
             </h5>
 
@@ -450,16 +448,15 @@
                     </label>
                 {% endif %}
             </div>
-            <br>
 
-            <h5 class="bg-primary-subtle border border-primary rounded px-3 py-2 br-2">
+            <h5 class="tk-form-heading">
                 Submit
             </h5>
 
             <div class="row">
                 <div class="col-12 col-md-6">
                     <p style="position: relative; top: 6px;">
-                        All your information will be <span class="text-success">safe</span> and used only for E<span style="color: red">S</span>FA's usage.
+                        All your information will be <span class="text-success">safe</span> and used only for E<span class="tk-brand-s">S</span>FA's usage.
                     </p>
                 </div>
                 <div class="col-12 col-md-6">
@@ -472,6 +469,7 @@
             <br>
 
         </form>
+        </div>
 
     </div>
 

@@ -6,32 +6,31 @@
     <style>
         #monthly-table tr td:last-of-type{
             font-weight: bold;
-            background-color: rgba(100, 200, 100, 0.3);
+            background-color: var(--tk-ok-soft);
         }
         #monthly-table tbody tr:first-of-type td, #monthly-table tbody tr:first-of-type th{
             font-weight: bold;
-            background-color: rgba(100, 200, 100, 0.3);
+            background-color: var(--tk-ok-soft);
         }
         thead tr th{
             position: sticky;
-            top: 0;
+            top: 60px;
         }
     </style>
 {% endblock extra_css %}
+{% block wide %}1{% endblock wide %}
+{% block page_title %}Reports{% endblock page_title %}
 
 {% block body %}
 
-    <div class="container-fluid">
-        <form id="report-form" action="#">
+    <div>
+        <form id="report-form" action="#" class="card p-3">
             <div class="row">
                 <div class="col col-6 col-md-4 col-lg-3">
                     <strong>Year</strong>
                     <div class="mt-1">
                         <select name="year"
-                                id="year"
-                                style="min-width: 150px;
-                                       border-radius: 5px;
-                                       height: 35px">
+                                id="year" class="form-select" style="min-width: 150px;">
                         </select>
                     </div>
                 </div>
@@ -39,10 +38,7 @@
                     <strong>Month</strong>
                     <div class="mt-1">
                         <select name="month"
-                                id="month"
-                                style="min-width: 150px;
-                                       border-radius: 5px;
-                                       height: 35px">
+                                id="month" class="form-select" style="min-width: 150px;">
                             {{ 1|render_month_options }}
                         </select>
                     </div>
@@ -90,13 +86,12 @@
             </div>
         </form>
 
-        <hr class="mb-0">
-
-        <div class="row mx-0 my-1"
+        <div class="row mx-0 my-3"
              style="min-height: 60px;
                     line-height: 60px;
-                    background-color: rgba(75, 152, 200, 0.25);
-                    border-radius: 5px">
+                    background-color: var(--tk-info-soft);
+                    border: 1px solid var(--tk-line);
+                    border-radius: var(--tk-r)">
             <div class="col col-12 col-md-4">
                 <span class="fw-bold">No. of total users: <span id="usersNum"></span></span>
             </div>
@@ -116,9 +111,7 @@
             </div>
         </div>
 
-        <hr class="mt-0">
-
-        <div class="table-responsive-lg">
+        <div class="table-responsive-lg table-card">
             <table id="monthly-table" class="table table-striped table-hover">
                 <thead class="table-dark">
                 </thead>

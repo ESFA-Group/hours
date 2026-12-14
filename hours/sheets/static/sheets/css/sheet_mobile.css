@@ -32,9 +32,9 @@
         height: 16px;
         padding: 0;
         margin: -6px 0 0 -6px;
-        border: 2px solid #fff;
+        border: 2px solid var(--tk-card);
         border-radius: 50%;
-        background-color: var(--active_color, #007aff);
+        background-color: var(--active_color);
         box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
         touch-action: none;
     }
@@ -63,7 +63,7 @@ body.sheet-focus-open {
     margin: 0;
     padding: 0 8px env(safe-area-inset-bottom, 0px);
     border: 0;
-    background: #fff;
+    background: var(--tk-card);
     overflow: hidden;
 }
 .sheet-focus-host.sheet-focus > :not(.sheet-focus-bar):not(.sheet-focus-body),
@@ -75,7 +75,7 @@ body.sheet-focus-open {
     flex-shrink: 0;
     margin: 0 !important;
     padding: 6px 0;
-    border-bottom: 1px solid #dee2e6;
+    border-bottom: 1px solid var(--tk-line);
 }
 .sheet-focus-host.sheet-focus > .sheet-focus-body,
 .sheet-focus-host.sheet-focus > .sheet-focus-body > .jexcel_container {
