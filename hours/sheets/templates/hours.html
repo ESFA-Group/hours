@@ -77,6 +77,39 @@
         min-height: 40px;
     }
 
+    /* Phones: jexcel's row-number column becomes a ✎ button that opens the single-day editor. */
+    #spreadsheet.row-edit tbody td.jexcel_row {
+        font-size: 0;
+        width: 40px;
+        cursor: pointer;
+    }
+    #spreadsheet.row-edit tbody td.jexcel_row::before {
+        content: "✎";
+        font-size: 1.15rem;
+        color: var(--active_color);
+    }
+    .row-edit-info {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 12px;
+    }
+    .row-edit-info span {
+        padding: 2px 8px;
+        border: 1px solid var(--tk-line);
+        border-radius: 12px;
+        font-size: 0.85rem;
+        font-variant-numeric: tabular-nums;
+    }
+    #rowEditFields .form-label {
+        margin-bottom: 2px;
+        font-size: 0.8rem;
+        color: var(--tk-muted);
+    }
+    #rowEditFields textarea {
+        unicode-bidi: plaintext;
+    }
+
     /* Description: per-line auto direction (Persian lines RTL, English lines LTR). */
     #spreadsheet td.desc-cell,
     #spreadsheet textarea.desc-editor {
@@ -307,17 +340,13 @@
         </div>
 
         <div class="col col-12 col-lg-8 hours-grid-col" id="hours-grid-col">
-            <div class="mobile-summary sheet-focus-bar d-lg-none">
+            <div class="mobile-summary d-lg-none">
                 <div class="flex-grow-1">
                     <div id="mobile-summary-stats" class="fw-bold"></div>
-                    <div class="text-muted small sheet-focus-hide">Tap a cell to edit it. For half an hour type 0.5 or 00:30.</div>
+                    <div class="text-muted small">Tap ✎ to edit a day, or tap a cell. For half an hour type 0.5 or 00:30.</div>
                 </div>
-                <button type="button" id="sheet-focus-btn" class="btn btn-outline-primary btn-sm"
-                        aria-pressed="false" title="Full screen sheet">
-                    <i class="fa fa-expand"></i> <span>Full screen</span>
-                </button>
             </div>
-            <div id="spreadsheet" class="sheet-focus-body">
+            <div id="spreadsheet">
             </div>
         </div>
 
@@ -352,6 +381,28 @@
                 <button type="button" class="btn btn-success" data-bs-dismiss="modal" id="submit">
                     Submit
                 </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Phone single-day editor (openRowEditor) -->
+<div class="modal fade" id="rowEditModal" tabindex="-1" aria-labelledby="rowEditTitle">
+    <div class="modal-dialog modal-dialog-centered modal-fullscreen-lg-down">
+        <div class="modal-content">
+            <div class="modal-header py-2">
+                <button type="button" class="btn btn-outline-secondary btn-sm" id="rowEditPrev" aria-label="Previous day">‹</button>
+                <h5 class="modal-title flex-grow-1 text-center" id="rowEditTitle"></h5>
+                <button type="button" class="btn btn-outline-secondary btn-sm me-2" id="rowEditNext" aria-label="Next day">›</button>
+                <button type="button" class="btn-close m-0" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="rowEditInfo" class="row-edit-info"></div>
+                <div id="rowEditFields" class="row g-2"></div>
+            </div>
+            <div class="modal-footer py-2">
+                <div id="rowEditError" class="text-danger small w-100 d-none"></div>
+                <button type="button" class="btn btn-primary w-100" id="rowEditDone" data-bs-dismiss="modal">Done</button>
             </div>
         </div>
     </div>
@@ -1236,6 +1287,120 @@
             td.scrollIntoView();
     }
 
+    // Phones: one day's columns as a form, opened by the ✎ row button. Changed fields go through
+    // setValueFromCoords, so onChangeHandler standardizes, re-totals, validates and autosaves as usual.
+    const ROW_INFO_COLS = ['Attendance', 'Auto Hours', 'Total', 'Hours'];
+    let rowEditY = null;
+
+    function openRowEditor(y) {
+        const t = window.spreadTable;
+        if (!t || !(y >= 0 && y < t.options.data.length)) return;
+        if (t.edition) t.closeEditor(t.edition[0], true);
+        // jexcel's document keydown handler has no target check: while the grid is "current", typing
+        // in the modal would also open/clear grid cells. Let go of the grid first.
+        t.resetSelection(true);
+        jspreadsheet.current = null;
+
+        rowEditY = y;
+        const titles = t.getHeaders(true);
+        const val = x => String(t.getValueFromCoords(x, y) ?? '');
+        $("#rowEditTitle").text(`Day ${val(titles.indexOf('Day'))} · ${val(titles.indexOf('WeekDay'))}`);
+        $("#rowEditPrev").prop("disabled", y === 0);
+        $("#rowEditNext").prop("disabled", y === t.options.data.length - 1);
+
+        const $info = $("#rowEditInfo").empty();
+        const $fields = $("#rowEditFields").empty();
+        t.options.columns.forEach((col, x) => {
+            const title = titles[x];
+            if (title === 'Day' || title === 'WeekDay') return;
+            if (ROW_INFO_COLS.includes(title)) {
+                $info.append($("<span>").text(`${title}: ${val(x) || '–'}`));
+                return;
+            }
+            const isDesc = title === 'Description';
+            const isProject = !!(col.mask && col.mask.includes('%'));
+            const shown = isProject ? val(x).replace('%', '').trim() : val(x);
+            const id = `rowEdit-${x}`;
+            const $input = isDesc
+                ? $('<textarea class="form-control" rows="3" dir="auto"></textarea>')
+                : $('<input type="text" class="form-control">');
+            if (col.type === 'numeric') {
+                // Same keypad hints and digit conversion as the grid editor (onCreateEditorHandler).
+                $input.attr({ inputmode: 'decimal', lang: 'en', dir: 'ltr', placeholder: isProject ? '%' : 'hh:mm' })
+                    .on('input', function () {
+                        const v = toLatinDigits(this.value);
+                        if (v !== this.value) this.value = v;
+                    });
+            }
+            $input.attr({ id, 'data-x': x, 'data-orig': shown }).val(shown).prop('disabled', !!col.readOnly);
+            $fields.append($("<div>").addClass(isDesc ? "col-12" : "col-6").append(
+                $('<label class="form-label">').attr('for', id).text(isProject ? `${title} %` : title),
+                $input));
+        });
+        validateRowForm();
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('rowEditModal')).show();
+    }
+
+    // Same rules as validateSheet/sheetError, applied to the open day's form values. Disables
+    // Done (and ‹ ›) and shows the first problem. Disabled (read-only) fields are not checked.
+    function validateRowForm() {
+        const t = window.spreadTable;
+        if (!t || rowEditY === null) return true;
+        const titles = t.getHeaders(true);
+        const grid = title => String(t.getValueFromCoords(titles.indexOf(title), rowEditY) ?? '');
+        const form = {}, percents = [];
+        let error = '';
+        $("#rowEditFields [data-x]").each(function () {
+            const x = Number(this.dataset.x), title = titles[x], col = t.options.columns[x];
+            if (this.disabled) { form[title] = grid(title); return; }
+            const v = this.value.trim();
+            if (col.mask === 'hh:mm') {
+                const std = TryStandartizeValue(v);
+                if (std === null) { error = error || `"${v}" is not a valid time in ${title}. Use hh:mm or 0.5.`; return; }
+                form[title] = std;
+            } else if (col.mask && col.mask.includes('%')) {
+                percents.push(v);
+            } else {
+                form[title] = v;
+            }
+        });
+        if (!error) {
+            const row = { "Auto Hours": grid("Auto Hours"), Rest: "", Remote: "", Mission: "", Forget: "", ...form };
+            const mins = rowMinutes(row);
+            const needsDesc = (mins.Remote > 0 || mins.Mission > 0 || mins.Forget > 0) &&
+                !String(form.Description ?? grid("Description")).trim();
+            const sum = percents.reduce((s, p) => s + parseProjectPorp(toLatinDigits(p)), 0);
+            // One project left empty is auto-filled with 100 by onChangeHandler, so that's fine.
+            const autoFill = percents.length === 1 && percents[0] === '';
+            if (mins.Total > 0 && !autoFill && sum !== 100)
+                error = `Project percentages must total 100% (now ${sum}%).`;
+            else if (mins.Total > 0 && !percents.length)
+                error = 'Add a project to the sheet first.';
+            else if (needsDesc)
+                error = 'Remote/Mission/Forget hours need a Description.';
+            else if (mins.Forget > 0 && !grid("Attendance").trim())
+                error = 'Forget hours need an Attendance record.';
+        }
+        $("#rowEditError").text(error).toggleClass("d-none", !error);
+        $("#rowEditDone").prop("disabled", !!error);
+        $("#rowEditPrev, #rowEditNext").prop("disabled", !!error);
+        if (!error) {
+            $("#rowEditPrev").prop("disabled", rowEditY === 0);
+            $("#rowEditNext").prop("disabled", rowEditY === t.options.data.length - 1);
+        }
+        return !error;
+    }
+
+    function commitRow() {
+        const t = window.spreadTable;
+        if (!t || rowEditY === null) return;
+        if (!validateRowForm()) return;   // invalid form (closed via ×/outside/Esc): discard, never push bad values
+        $("#rowEditFields [data-x]").each(function () {
+            if (!this.disabled && this.value !== this.dataset.orig)
+                t.setValueFromCoords(Number(this.dataset.x), rowEditY, this.value);
+        });
+    }
+
     async function constructTable(data, readOnlyAll = false) {
         data.forEach(row => { if (row["Attendance"]) row["Attendance"] = padAttendance(row["Attendance"]); });
         const columns = [
@@ -1309,7 +1474,18 @@
                 }
             }
         });
-        window.spreadTable.hideIndex();
+        // Phones: keep jexcel's row-number column; CSS turns it into the ✎ row-edit button.
+        const sheetEl = document.getElementById('spreadsheet');
+        const rowEdit = SheetMobile.isNarrow();
+        sheetEl.classList.toggle('row-edit', rowEdit);
+        if (!rowEdit) window.spreadTable.hideIndex();
+        if (!sheetEl.dataset.rowEditFix) {
+            sheetEl.dataset.rowEditFix = '1';
+            sheetEl.addEventListener('click', function (e) {
+                const td = e.target.closest('tbody td.jexcel_row');
+                if (td && this.classList.contains('row-edit')) openRowEditor(Number(td.dataset.y));
+            });
+        }
 
         // Persian/Arabic first-keystroke fix: jexcel only opens a selected cell's editor when the
         // first key is a Latin letter/digit/punctuation, so a non-ASCII first keystroke is swallowed
@@ -1317,7 +1493,6 @@
         // document (bubble), so this capture-phase listener runs first: open the editor and seed the char.
         // ponytail: applies to all non-ASCII input; a stray Persian char in a masked numeric cell just
         // parse-rejects on close, same as a stray Latin letter would there.
-        const sheetEl = document.getElementById('spreadsheet');
         // Description editor: plain Enter inserts a new line (jexcel would commit the cell and only
         // allows Alt+Enter). Stopping propagation here (capture, before jexcel's document listener)
         // leaves the textarea's default newline. Ctrl/Shift+Enter, Tab or clicking away still commit.
@@ -1665,8 +1840,12 @@
     $("document").ready(async function () {
 
         applyNarrowLayout();
-        SheetMobile.initFocusMode(document.getElementById("hours-grid-col"),
-                                  document.getElementById("sheet-focus-btn"));
+        $("#rowEditModal").on("hide.bs.modal", commitRow);
+        $("#rowEditFields").on("input", validateRowForm);
+        $("#rowEditPrev, #rowEditNext").click(function () {
+            commitRow();
+            openRowEditor(rowEditY + (this.id === "rowEditNext" ? 1 : -1));
+        });
         fillProjects();
 
         const today = new JDate();
