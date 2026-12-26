@@ -3,7 +3,7 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status, permissions
 from django.db.models import QuerySet, Sum
-from django.db import connection
+from django.db import connection, transaction
 from sheets import customPermissions
 from django.http import HttpResponse
 from collections import OrderedDict
@@ -773,6 +773,7 @@ class PaymentApiView(APIView):
 
         return Response(data, status=status.HTTP_200_OK)
 
+    @transaction.atomic
     def post(self, request, year: str, month: str):
         editted_row = request.data["row"]
         id = editted_row["userID"]
@@ -818,7 +819,17 @@ class PaymentApiView(APIView):
         currentSheet = Sheet.objects.get(user=id, year=year, month=month)
         currentSheet.reduction3 = int(editted_row["reduction3"])
         currentSheet.food_reduction = int(editted_row["food_reduction"])
-        currentSheet.addition2 = int(editted_row["addition2"])
+        addition2 = int(editted_row["addition2"])
+        if currentSheet.addition2 != addition2:
+            user.addition2 = addition2
+            user.save(update_fields=["addition2"])
+            future_sheets = Sheet.objects.filter(user=user).filter(
+                Q(year__gt=year) | Q(year=year, month__gt=month)
+            )
+            for sheet in future_sheets:
+                sheet.addition2 = addition2
+                sheet.save(update_fields=["addition2"])
+        currentSheet.addition2 = addition2
         currentSheet.payment_status = int(editted_row["paymentStatus"])
         currentSheet.save()
 

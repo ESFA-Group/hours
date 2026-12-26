@@ -503,6 +503,29 @@ class PaymentRewardTests(PerformanceRewardTestBase):
         self.assertEqual(self.employee.reward_base, 30_000_000)
         self.assertEqual(later.reward_base, 30_000_000)
 
+    def test_addition2_persists_forward_across_years(self):
+        earlier = self.sheet
+        current = self._sheet(self.employee, 2)
+        later = self._sheet(self.employee, 3)
+        next_year = Sheet.objects.create(user=self.employee, year=1404, month=1, data=later.data)
+        next_year.setup_sheet()
+        for sheet in (current, later, next_year):
+            sheet.performance_form_aspect_m2 = 50
+            sheet.save()
+        self.client.force_authenticate(self.payment_manager)
+        row = next(r for r in self.client.get(self._payment_url(2)).data if r['userID'] == self.employee.id)
+        row['addition2'] = 10_000_000
+        response = self.client.post(self._payment_url(2), {'row': row}, format='json')
+        self.assertEqual(response.status_code, 200)
+        for sheet in (current, later, next_year):
+            sheet.refresh_from_db()
+            self.assertEqual(sheet.addition2, 10_000_000)
+            self.assertEqual(sheet.addition_3_reward, 80_000_000)
+        earlier.refresh_from_db()
+        self.assertEqual(earlier.addition2, 0)
+        self.employee.refresh_from_db()
+        self.assertEqual(self._sheet(self.employee, 4).addition2, 10_000_000)
+
     def test_payment_manager_cannot_change_reward_base(self):
         row = self._row(self.payment_manager)
         row['rewardBase'] = 1
