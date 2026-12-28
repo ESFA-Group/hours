@@ -106,7 +106,7 @@ class User(AbstractUser):
 	
 	# max remote hours allowed as a percentage of on-site (auto) hours.
 	# e.g. 10 => may work 10h remote per 100h on-site. 0 => no remote allowance.
-	remote_percentage = models.PositiveSmallIntegerField("remote_percentage", default=0)
+	remote_percentage = models.PositiveSmallIntegerField("remote_percentage", default=10)
 
 	# group tags for verification
 	staff_group_tag = models.PositiveSmallIntegerField("staff_group_tag", default=1)
