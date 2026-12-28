@@ -783,10 +783,8 @@ class PaymentApiView(APIView):
         r2 = int(editted_row["reduction2"])
         add1 = int(editted_row["addition1"])
 
-        # Reward base is superuser-only. The table always posts the whole row, so a
-        # non-superuser's (unchanged) value is simply ignored rather than refused.
         reward_base = None
-        if request.user.is_superuser and "rewardBase" in editted_row:
+        if "rewardBase" in editted_row:
             try:
                 reward_base = int(str(editted_row["rewardBase"]).replace(",", ""))
             except (TypeError, ValueError):
@@ -801,8 +799,6 @@ class PaymentApiView(APIView):
         user.reduction1 = r1
         user.reduction2 = r2
         user.addition1 = add1
-        if reward_base is not None:
-            user.reward_base = reward_base
         user.save()
         user_sheets = Sheet.objects.filter(user=id, year=year)
         for sheet in user_sheets:
@@ -812,24 +808,28 @@ class PaymentApiView(APIView):
                 sheet.reduction1 = r1
                 sheet.reduction2 = r2
                 sheet.addition1 = add1
-                if reward_base is not None:
-                    sheet.reward_base = reward_base
                 sheet.save()
 
         currentSheet = Sheet.objects.get(user=id, year=year, month=month)
         currentSheet.reduction3 = int(editted_row["reduction3"])
         currentSheet.food_reduction = int(editted_row["food_reduction"])
         addition2 = int(editted_row["addition2"])
+        changes = {}
         if currentSheet.addition2 != addition2:
-            user.addition2 = addition2
-            user.save(update_fields=["addition2"])
+            changes["addition2"] = addition2
+        if reward_base is not None and currentSheet.reward_base != reward_base:
+            changes["reward_base"] = reward_base
+        if changes:
+            User.objects.filter(pk=user.pk).update(**changes)
             future_sheets = Sheet.objects.filter(user=user).filter(
                 Q(year__gt=year) | Q(year=year, month__gt=month)
             )
             for sheet in future_sheets:
-                sheet.addition2 = addition2
-                sheet.save(update_fields=["addition2"])
-        currentSheet.addition2 = addition2
+                for field, value in changes.items():
+                    setattr(sheet, field, value)
+                sheet.save(update_fields=list(changes))
+            for field, value in changes.items():
+                setattr(currentSheet, field, value)
         currentSheet.payment_status = int(editted_row["paymentStatus"])
         currentSheet.save()
 

@@ -6,7 +6,7 @@ from pathlib import Path, PurePosixPath
 from django.utils.decorators import method_decorator
 from sheets.customDecorators import *
 from django.db import transaction
-from django.db.models import QuerySet
+from django.db.models import Q, QuerySet
 from django.core.files.storage import default_storage
 from django.core.management import call_command
 from multiprocessing import Process
@@ -683,6 +683,14 @@ class PaymentExcelImportView(View):
 					)
 					continue
 
+				reward_base = None
+				if "rewardBase" in row:
+					try:
+						reward_base = int(str(row["rewardBase"]).replace(",", "").split(".")[0] or 0)
+					except (TypeError, ValueError):
+						bad_reward_base.append({"name": row.get("user", ""), "user_id": user_id})
+						continue
+
 				# Carried forward to the user and their later sheets this year.
 				shared = {
 					"wage": row["wage"],
@@ -702,20 +710,17 @@ class PaymentExcelImportView(View):
 				User.objects.filter(pk=user_id).update(**shared)
 				Sheet.objects.filter(user_id=user_id, year=year, month__gt=month).update(**shared)
 
-				# Reward base is superuser-only (same rule as the payment table save).
-				# It feeds addition_3_reward, so affected sheets go through save() to
-				# recompute it instead of a plain queryset update.
-				if request.user.is_superuser and "rewardBase" in row:
-					try:
-						reward_base = int(str(row["rewardBase"]).replace(",", "").split(".")[0] or 0)
-					except (TypeError, ValueError):
-						bad_reward_base.append({"name": row.get("user", ""), "user_id": user_id})
-						continue
+				# Only changed reward rates carry forward, including later years.
+				# save() recomputes addition_3_reward for each affected sheet.
+				if reward_base is not None and Sheet.objects.filter(
+					user_id=user_id, year=year, month=month
+				).exclude(reward_base=reward_base).exists():
 					User.objects.filter(pk=user_id).update(reward_base=reward_base)
-					for sheet in Sheet.objects.filter(user_id=user_id, year=year, month__gte=month):
-						if sheet.reward_base != reward_base:
-							sheet.reward_base = reward_base
-							sheet.save()
+					for sheet in Sheet.objects.filter(user_id=user_id).filter(
+						Q(year__gt=year) | Q(year=year, month__gte=month)
+					):
+						sheet.reward_base = reward_base
+						sheet.save(update_fields=["reward_base"])
 
 		response_data = {
 			"message": "success",

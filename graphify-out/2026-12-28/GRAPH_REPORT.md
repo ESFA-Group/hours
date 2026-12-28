@@ -1,16 +1,16 @@
-# Graph Report - hours  (2026-12-26)
+# Graph Report - hours  (2026-12-28)
 
 ## Corpus Check
-- 281 files · ~352,431 words
+- 282 files · ~352,472 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 3543 nodes · 7479 edges · 328 communities (218 shown, 110 thin omitted)
+- 3546 nodes · 7481 edges · 325 communities (214 shown, 111 thin omitted)
 - Extraction: 82% EXTRACTED · 18% INFERRED · 0% AMBIGUOUS · INFERRED: 1313 edges (avg confidence: 0.58)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7b940817`
+- Built from commit: `c3d878bf`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -126,7 +126,6 @@
 - pi
 - vi
 - FoodManagementApiView
-- Ti
 - .get
 - Ti
 - customPermissions.py
@@ -139,12 +138,10 @@
 - global_loader.js
 - nodeName
 - global_loader.js
-- 0005_add_user_access_to_eyes.py
 - 0046_populate_auto_hour_id.py
 - 0047_populate_auto_hour_id.py
 - esfa_persian_holidays.js
 - ReportRoundingTests
-- JSONResponseMixin
 - PaymentExportView
 - esfa_persian_holidays.js
 - ajax-form.js
@@ -261,11 +258,11 @@
 ## Import Cycles
 - None detected.
 
-## Communities (328 total, 110 thin omitted)
+## Communities (325 total, 111 thin omitted)
 
 ### Community 0 - "plotly-basic.min.js"
 Cohesion: 0.06
-Nodes (120): _(), De(), F(), B(), V(), y(), A(), fe() (+112 more)
+Nodes (124): _(), De(), F(), B(), V(), y(), A(), fe() (+116 more)
 
 ### Community 1 - "plotly-basic.min.js"
 Cohesion: 0.06
@@ -301,7 +298,7 @@ Nodes (30): at(), b(), be(), ce(), e(), Ee(), ge(), he() (+22 more)
 
 ### Community 9 - "xregexp.js"
 Cohesion: 0.07
-Nodes (30): _arrayLikeToArray(), augment(), buildAstral(), cacheAstral(), cacheInvertedBmp(), charCode(), clipDuplicates(), copyRegex() (+22 more)
+Nodes (29): _arrayLikeToArray(), augment(), buildAstral(), cacheAstral(), cacheInvertedBmp(), charCode(), clipDuplicates(), copyRegex() (+21 more)
 
 ### Community 10 - "JQuery-3.6.0.min.js"
 Cohesion: 0.09
@@ -312,7 +309,7 @@ Cohesion: 0.12
 Nodes (25): _(), a(), c(), d(), dt(), f(), ft(), h() (+17 more)
 
 ### Community 12 - "remove"
-Cohesion: 0.09
+Cohesion: 0.10
 Nodes (3): Bi, Nn, kn()
 
 ### Community 13 - "esfa_persian_holidays.min.js"
@@ -325,7 +322,7 @@ Nodes (30): _apply_rejection(), camel_to_snake(), _can_edit_performance_m1(), _c
 
 ### Community 15 - "jquery.js"
 Cohesion: 0.06
-Nodes (13): computeStyleTests(), dataAttr(), finalPropName(), getData(), Identity(), leverageNative(), NOTE: This can be skipped if there are no unmatched elements (i.e., `matchedCoun, TODO: Now that all calls to _data and _removeData have been replaced (+5 more)
+Nodes (14): computeStyleTests(), dataAttr(), finalPropName(), getData(), Identity(), leverageNative(), NOTE: This can be skipped if there are no unmatched elements (i.e., `matchedCoun, TODO: Now that all calls to _data and _removeData have been replaced (+6 more)
 
 ### Community 16 - "EsfaEyes"
 Cohesion: 0.11
@@ -344,8 +341,8 @@ Cohesion: 0.11
 Nodes (38): approvalPayload, BREAKDOWN_CHIPS, calculateRowTotalMinutes(), clearSelectedUser(), computeAddition3(), constructTable(), currentMonth, currentYear (+30 more)
 
 ### Community 20 - "Ui"
-Cohesion: 0.08
-Nodes (4): $, remove(), Ui, W
+Cohesion: 0.10
+Nodes (3): $, remove(), Ui
 
 ### Community 21 - "Sheet"
 Cohesion: 0.10
@@ -359,17 +356,13 @@ Nodes (15): AbstractUser, Migration, Migration, Migration, Migration, current_mo
 Cohesion: 0.08
 Nodes (25): $(), Ae(), B(), Be(), $e(), fe(), Ge(), ht() (+17 more)
 
-### Community 24 - "ln"
-Cohesion: 0.09
-Nodes (3): ft, ln, en()
-
 ### Community 25 - "select2.full.js"
 Cohesion: 0.08
 Nodes (15): callDep(), ContainerCSS(), countResults(), DropdownCSS(), handler(), hasProp(), makeNormalize(), makeRelParts() (+7 more)
 
 ### Community 27 - "bootstrap.bundle.min.js"
-Cohesion: 0.11
-Nodes (18): C(), D(), _e(), getDataAttributes(), getSelectorFromElement(), k(), L(), M() (+10 more)
+Cohesion: 0.05
+Nodes (51): ae(), Be(), Bt(), C(), Ce(), D(), _e(), ee() (+43 more)
 
 ### Community 28 - "bootstrap-table-filter-control.min.js"
 Cohesion: 0.18
@@ -380,8 +373,8 @@ Cohesion: 0.10
 Nodes (14): G(), _arrayLikeToArray(), augment(), cacheAstral(), cacheInvertedBmp(), charCode(), clipDuplicates(), copyRegex() (+6 more)
 
 ### Community 30 - "bootstrap.bundle.min.js"
-Cohesion: 0.12
-Nodes (18): ae(), C(), D(), _e(), getDataAttributes(), k(), L(), M() (+10 more)
+Cohesion: 0.13
+Nodes (17): C(), D(), _e(), getDataAttributes(), k(), L(), M(), O() (+9 more)
 
 ### Community 32 - "bootstrap-table-filter-control.min.js"
 Cohesion: 0.18
@@ -412,32 +405,24 @@ Cohesion: 0.16
 Nodes (20): createInfoIcon(), createNumericTable(), createObjectTable(), getBackgroundColor(), getCurrencies(), getDetailedSales(), getEyesData(), getRemainingDays() (+12 more)
 
 ### Community 42 - "ke"
-Cohesion: 0.19
-Nodes (24): ae(), Be(), Bt(), Ce(), ee(), Fe(), Gt(), Ht() (+16 more)
+Cohesion: 0.10
+Nodes (11): Food_dataAdmin, Meta, ProjectAdmin, ReportAdmin, ReportSettingAdmin, SheetAdmin, UserAdmin, UserExportForm (+3 more)
 
 ### Community 43 - "xn"
 Cohesion: 0.20
 Nodes (7): getElementFromSelector(), xn, An(), bn(), tn(), wn(), yn()
-
-### Community 44 - "HourApprovalWorkflowTests"
-Cohesion: 0.08
-Nodes (12): Food_dataAdmin, Meta, ProjectAdmin, ReportAdmin, ReportSettingAdmin, SheetAdmin, UserAdmin, UserExportForm (+4 more)
 
 ### Community 45 - ".append"
 Cohesion: 0.13
 Nodes (3): AttachContainer(), InfiniteScroll(), MultipleSelection()
 
 ### Community 47 - "ke"
-Cohesion: 0.22
-Nodes (23): Be(), Bt(), Ce(), ee(), Fe(), Gt(), Ht(), ie() (+15 more)
-
-### Community 48 - ".hide"
-Cohesion: 0.09
-Nodes (3): Bi, Nn, kn()
+Cohesion: 0.20
+Nodes (24): ae(), Be(), Bt(), Ce(), ee(), Fe(), Gt(), Ht() (+16 more)
 
 ### Community 49 - "xn"
-Cohesion: 0.20
-Nodes (7): getElementFromSelector(), xn, An(), bn(), tn(), wn(), yn()
+Cohesion: 0.24
+Nodes (4): getElementFromSelector(), xn, An(), yn()
 
 ### Community 50 - "models.py"
 Cohesion: 0.15
@@ -447,6 +432,10 @@ Nodes (17): EsfaEyesAdmin, Migration, migrate_kia_products_info(), Migration, ad
 Cohesion: 0.15
 Nodes (16): CURRENT_MONTH, CURRENT_YEAR, disable_btns(), enable_btns(), export_reports(), get_active_day_report(), get_reporting_limit(), get_reports_by_users() (+8 more)
 
+### Community 52 - "ci"
+Cohesion: 0.07
+Nodes (3): ci, q, W
+
 ### Community 53 - "daily_report_management.js"
 Cohesion: 0.15
 Nodes (16): CURRENT_MONTH, CURRENT_YEAR, disable_btns(), enable_btns(), export_reports(), get_active_day_report(), get_reporting_limit(), get_reports_by_users() (+8 more)
@@ -454,10 +443,6 @@ Nodes (16): CURRENT_MONTH, CURRENT_YEAR, disable_btns(), enable_btns(), export_r
 ### Community 54 - ".getOrCreateInstance"
 Cohesion: 0.16
 Nodes (20): createInfoIcon(), createNumericTable(), createObjectTable(), getBackgroundColor(), getCurrencies(), getDetailedSales(), getEyesData(), getRemainingDays() (+12 more)
-
-### Community 56 - "admin.py"
-Cohesion: 0.23
-Nodes (4): N(), parents(), fn(), pn()
 
 ### Community 58 - "MonthlyReportApiView"
 Cohesion: 0.23
@@ -491,10 +476,6 @@ Nodes (18): addCombinator(), assert(), compile(), condense(), createPositionalPs
 Cohesion: 0.15
 Nodes (9): CheckSubmissionsApiView, CurrenciesApiView, DetailedSalesApiView, EsfaEyesApiView, GlobalSalesApiView, APIView, Server-side proxy for the brsapi.ir Gold/Currency feed.  	The browser cannot cal, Superuser-only manual dry run of check_submissions, directly or via Hiddify/vpn_ (+1 more)
 
-### Community 70 - "ci"
-Cohesion: 0.16
-Nodes (3): q, remove(), Ui
-
 ### Community 71 - "daily_report.js"
 Cohesion: 0.18
 Nodes (12): CURRENT_MONTH, CURRENT_YEAR, get_active_day_report(), get_report(), getRequest(), handle_submit_button_activation(), is_submit_valid(), postRequest() (+4 more)
@@ -511,6 +492,10 @@ Nodes (3): AttachBody(), CloseOnSelect(), EventRelay()
 Cohesion: 0.18
 Nodes (12): CURRENT_MONTH, CURRENT_YEAR, get_active_day_report(), get_report(), getRequest(), handle_submit_button_activation(), is_submit_valid(), postRequest() (+4 more)
 
+### Community 75 - "ft"
+Cohesion: 0.17
+Nodes (3): ft, getSelectorFromElement(), en()
+
 ### Community 77 - "N"
 Cohesion: 0.23
 Nodes (4): N(), parents(), fn(), pn()
@@ -524,8 +509,8 @@ Cohesion: 0.26
 Nodes (13): a(), c(), e(), f(), h(), i(), l(), n() (+5 more)
 
 ### Community 80 - "ee"
-Cohesion: 0.38
-Nodes (13): c(), ee(), F(), I(), ne(), o(), Q(), re() (+5 more)
+Cohesion: 0.25
+Nodes (19): c(), ee(), F(), I(), L(), N(), ne(), o() (+11 more)
 
 ### Community 81 - "bootstrap-table-export.min.js"
 Cohesion: 0.26
@@ -548,8 +533,8 @@ Cohesion: 0.15
 Nodes (14): adoptValue(), ajaxConvert(), ajaxHandleResponses(), Animation(), camelCase(), createFxNow(), createTween(), defaultPrefilter() (+6 more)
 
 ### Community 86 - "select2.full.min.js"
-Cohesion: 0.18
-Nodes (16): L(), N(), T(), winnow(), A(), c(), e(), i() (+8 more)
+Cohesion: 0.24
+Nodes (10): A(), c(), e(), l(), n(), S(), t(), u() (+2 more)
 
 ### Community 87 - "bootstrap-table-editable.min.js"
 Cohesion: 0.29
@@ -643,10 +628,6 @@ Nodes (7): boxModelAdjustment(), createButtonPseudo(), createInputPseudo(), curC
 Cohesion: 0.52
 Nodes (5): getLoader(), getTextElement(), hide(), show(), wrap()
 
-### Community 126 - "0005_add_user_access_to_eyes.py"
-Cohesion: 0.67
-Nodes (4): he(), le(), qt(), xe()
-
 ### Community 127 - "0046_populate_auto_hour_id.py"
 Cohesion: 0.33
 Nodes (5): Migration, populate_auto_hour_id(), Populate auto_hour_ID field based on the mapping, Reverse migration - set auto_hour_ID back to NULL, reverse_populate()
@@ -696,19 +677,19 @@ Cohesion: 0.20
 Nodes (7): DetailedReportView, HoursExcelImportView, ImportStatusView, MainReportView, PaymentExcelImportView, Projects, then Total, then a live =SUM() of the projects, all as real numbers, View
 
 ## Knowledge Gaps
-- **166 isolated node(s):** `vpn.sh script`, `vpn_dry.sh script`, `Migration`, `Migration`, `Migration` (+161 more)
+- **167 isolated node(s):** `vpn.sh script`, `vpn_dry.sh script`, `Migration`, `Migration`, `Migration` (+162 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **110 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **111 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `y()` connect `plotly-basic.min.js` to `JQuery-3.6.0.min.js`, `jdate.min.js`, `sheet_mobile.js`, `food_data.js`?**
-  _High betweenness centrality (0.010) - this node is a cross-community bridge._
+  _High betweenness centrality (0.014) - this node is a cross-community bridge._
+- **Why does `i()` connect `plotly-basic.min.js` to `Ui`, `bootstrap.bundle.min.js`?**
+  _High betweenness centrality (0.008) - this node is a cross-community bridge._
 - **Why does `renderSheet()` connect `food_data.js` to `plotly-basic.min.js`?**
   _High betweenness centrality (0.008) - this node is a cross-community bridge._
-- **Why does `y()` connect `plotly-basic.min.js` to `jdate.min.js`, `JQuery-3.6.0.min.js`, `sheet_mobile.js`, `food_data.js`?**
-  _High betweenness centrality (0.007) - this node is a cross-community bridge._
 - **Are the 52 inferred relationships involving `i()` (e.g. with `ae()` and `dr()`) actually correct?**
   _`i()` has 52 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 52 inferred relationships involving `i()` (e.g. with `ae()` and `dr()`) actually correct?**

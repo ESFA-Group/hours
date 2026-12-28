@@ -1,3 +1,6 @@
+from io import BytesIO
+
+import pandas as pd
 from django.core.exceptions import ValidationError
 from django.test import TestCase, override_settings
 from django.urls import reverse
@@ -526,18 +529,64 @@ class PaymentRewardTests(PerformanceRewardTestBase):
         self.employee.refresh_from_db()
         self.assertEqual(self._sheet(self.employee, 4).addition2, 10_000_000)
 
-    def test_payment_manager_cannot_change_reward_base(self):
+    def test_payment_manager_changes_reward_base_forward_only(self):
+        current = self._sheet(self.employee, 2)
+        later = self._sheet(self.employee, 3)
+        next_year = Sheet.objects.create(user=self.employee, year=1404, month=1, data=later.data)
+        next_year.setup_sheet()
+        for sheet in (self.sheet, current, later, next_year):
+            sheet.performance_form_aspect_m2 = 50
+            sheet.save()
+        self.client.force_authenticate(self.payment_manager)
+        row = next(r for r in self.client.get(self._payment_url(2)).data if r['userID'] == self.employee.id)
+        row['rewardBase'] = 30_000_000
+        response = self.client.post(self._payment_url(2), {'row': row}, format='json')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data['addition3Reward'], 112_500_000)
+        for sheet in (current, later, next_year):
+            sheet.refresh_from_db()
+            self.assertEqual(sheet.reward_base, 30_000_000)
+            self.assertEqual(sheet.addition_3_reward, 112_500_000)
+        # Saving an unchanged older reward rate must not reset newer rates.
         row = self._row(self.payment_manager)
-        row['rewardBase'] = 1
         response = self.client.post(self._payment_url(), {'row': row}, format='json')
         self.assertEqual(response.status_code, 200)
-        self.employee.refresh_from_db()
         self.sheet.refresh_from_db()
-        self.assertEqual(self.employee.reward_base, 20_000_000)
         self.assertEqual(self.sheet.reward_base, 20_000_000)
+        self.assertEqual(self.sheet.addition_3_reward, 75_000_000)
+        current.refresh_from_db()
+        self.assertEqual(current.reward_base, 30_000_000)
+        self.employee.refresh_from_db()
+        self.assertEqual(self.employee.reward_base, 30_000_000)
+        self.assertEqual(self._sheet(self.employee, 4).reward_base, 30_000_000)
+
+    def test_payment_manager_imports_reward_base_forward_only(self):
+        current = self._sheet(self.employee, 2)
+        later = Sheet.objects.create(user=self.employee, year=1404, month=1, data=current.data)
+        later.setup_sheet()
+        for sheet in (current, later):
+            sheet.performance_form_aspect_m2 = 50
+            sheet.save()
+        self.client.force_login(self.payment_manager)
+        row = current.get_payment_info()
+        row.update(userID=self.employee.pk, rewardBase=30_000_000)
+        file = BytesIO()
+        pd.DataFrame([row]).to_excel(file, index=False)
+        file.seek(0)
+        file.name = 'payment.xlsx'
+        response = self.client.post(reverse('sheets:payment_excel_import', kwargs={'year': 1403, 'month': 2}), {'file': file})
+        self.assertEqual(response.status_code, 200)
+        for sheet in (current, later):
+            sheet.refresh_from_db()
+            self.assertEqual(sheet.reward_base, 30_000_000)
+            self.assertEqual(sheet.addition_3_reward, 112_500_000)
+        self.sheet.refresh_from_db()
+        self.assertEqual(self.sheet.reward_base, 20_000_000)
+        self.employee.refresh_from_db()
+        self.assertEqual(self.employee.reward_base, 30_000_000)
 
     def test_malformed_reward_base_rejected(self):
-        row = self._row(self.superuser)
+        row = self._row(self.payment_manager)
         row['rewardBase'] = 'lots'
         response = self.client.post(self._payment_url(), {'row': row}, format='json')
         self.assertEqual(response.status_code, 400)
@@ -552,7 +601,7 @@ class PageRenderTests(PerformanceRewardTestBase):
         html = self.client.get(reverse('sheets:payment')).content.decode()
         for header in ('Reward Base (R)', 'Manager 1 Performance (%)', 'Manager 2 Performance (%)', 'Addition 3 (Reward) (R)'):
             self.assertIn(header, html)
-        self.assertNotRegex(html, r'data-field="rewardBase"\s+data-editable="true"')
+        self.assertRegex(html, r'data-field="rewardBase"\s+data-editable="true"')
 
         self.client.force_login(self.superuser)
         html = self.client.get(reverse('sheets:payment')).content.decode()

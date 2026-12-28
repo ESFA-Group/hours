@@ -1,16 +1,16 @@
 # Graph Report - hours  (2026-12-28)
 
 ## Corpus Check
-- 282 files · ~352,472 words
+- 282 files · ~352,601 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 3546 nodes · 7481 edges · 325 communities (214 shown, 111 thin omitted)
+- 3547 nodes · 7484 edges · 331 communities (217 shown, 114 thin omitted)
 - Extraction: 82% EXTRACTED · 18% INFERRED · 0% AMBIGUOUS · INFERRED: 1313 edges (avg confidence: 0.58)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c3d878bf`
+- Built from commit: `f400791b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -126,6 +126,7 @@
 - pi
 - vi
 - FoodManagementApiView
+- Bi
 - .get
 - Ti
 - customPermissions.py
@@ -138,10 +139,12 @@
 - global_loader.js
 - nodeName
 - global_loader.js
+- Bi
 - 0046_populate_auto_hour_id.py
 - 0047_populate_auto_hour_id.py
 - esfa_persian_holidays.js
 - ReportRoundingTests
+- Ee
 - PaymentExportView
 - esfa_persian_holidays.js
 - ajax-form.js
@@ -230,6 +233,9 @@
 - .post
 - 0057_project_is_active.py
 - 0058_performance_allow_zero.py
+- AllowClear
+- xe
+- MaximumSelectionLength
 
 ## God Nodes (most connected - your core abstractions)
 1. `i()` - 69 edges
@@ -258,11 +264,11 @@
 ## Import Cycles
 - None detected.
 
-## Communities (325 total, 111 thin omitted)
+## Communities (331 total, 114 thin omitted)
 
 ### Community 0 - "plotly-basic.min.js"
 Cohesion: 0.06
-Nodes (124): _(), De(), F(), B(), V(), y(), A(), fe() (+116 more)
+Nodes (120): _(), De(), F(), B(), V(), y(), A(), fe() (+112 more)
 
 ### Community 1 - "plotly-basic.min.js"
 Cohesion: 0.06
@@ -293,24 +299,20 @@ Cohesion: 0.07
 Nodes (49): addEmptyFoodRow(), convertTableData(), CURRENT_MONTH, CURRENT_MONTH_WEEKS, [CURRENT_WEEK, CURRENT_WEEK_INDEX], CURRENT_YEAR, editFoodsBtnClick(), export_excel_click() (+41 more)
 
 ### Community 8 - "JQuery-3.6.0.min.js"
-Cohesion: 0.09
-Nodes (30): at(), b(), be(), ce(), e(), Ee(), ge(), he() (+22 more)
+Cohesion: 0.07
+Nodes (31): $, at(), b(), be(), ce(), e(), Ee(), ge() (+23 more)
 
 ### Community 9 - "xregexp.js"
 Cohesion: 0.07
-Nodes (29): _arrayLikeToArray(), augment(), buildAstral(), cacheAstral(), cacheInvertedBmp(), charCode(), clipDuplicates(), copyRegex() (+21 more)
+Nodes (30): _arrayLikeToArray(), augment(), buildAstral(), cacheAstral(), cacheInvertedBmp(), charCode(), clipDuplicates(), copyRegex() (+22 more)
 
 ### Community 10 - "JQuery-3.6.0.min.js"
-Cohesion: 0.09
-Nodes (30): at(), b(), be(), ce(), e(), Ee(), ge(), he() (+22 more)
+Cohesion: 0.10
+Nodes (18): at(), ce(), e(), ge(), It(), j(), je(), l() (+10 more)
 
 ### Community 11 - "esfa_persian_holidays.min.js"
 Cohesion: 0.12
 Nodes (25): _(), a(), c(), d(), dt(), f(), ft(), h() (+17 more)
-
-### Community 12 - "remove"
-Cohesion: 0.10
-Nodes (3): Bi, Nn, kn()
 
 ### Community 13 - "esfa_persian_holidays.min.js"
 Cohesion: 0.12
@@ -325,24 +327,16 @@ Cohesion: 0.06
 Nodes (14): computeStyleTests(), dataAttr(), finalPropName(), getData(), Identity(), leverageNative(), NOTE: This can be skipped if there are no unmatched elements (i.e., `matchedCoun, TODO: Now that all calls to _data and _removeData have been replaced (+6 more)
 
 ### Community 16 - "EsfaEyes"
-Cohesion: 0.11
-Nodes (14): EsfaEyes, DailyReportManagement, DailyReportSettingManager, DailyReportUser, ExportDailyReportManagement, PaymentApiView, ProjectListApiView, PublicPaymentApiView (+6 more)
+Cohesion: 0.10
+Nodes (15): EsfaEyes, DailyFoodsOrder, DailyReportManagement, DailyReportSettingManager, DailyReportUser, ExportDailyReportManagement, PaymentApiView, ProjectListApiView (+7 more)
 
 ### Community 17 - "verify_hour_panel.js"
 Cohesion: 0.11
 Nodes (38): approvalPayload, BREAKDOWN_CHIPS, calculateRowTotalMinutes(), clearSelectedUser(), computeAddition3(), constructTable(), currentMonth, currentYear (+30 more)
 
-### Community 18 - ".trigger"
-Cohesion: 0.10
-Nodes (3): AllowClear(), InputData(), MaximumSelectionLength()
-
 ### Community 19 - "verify_hour_panel.js"
 Cohesion: 0.11
 Nodes (38): approvalPayload, BREAKDOWN_CHIPS, calculateRowTotalMinutes(), clearSelectedUser(), computeAddition3(), constructTable(), currentMonth, currentYear (+30 more)
-
-### Community 20 - "Ui"
-Cohesion: 0.10
-Nodes (3): $, remove(), Ui
 
 ### Community 21 - "Sheet"
 Cohesion: 0.10
@@ -353,16 +347,20 @@ Cohesion: 0.06
 Nodes (15): AbstractUser, Migration, Migration, Migration, Migration, current_mont_days(), DailyReportSetting, get_persian_weekday() (+7 more)
 
 ### Community 23 - "jquery.min.js"
-Cohesion: 0.08
-Nodes (25): $(), Ae(), B(), Be(), $e(), fe(), Ge(), ht() (+17 more)
+Cohesion: 0.09
+Nodes (21): $(), Ae(), B(), Be(), $e(), fe(), Ge(), ht() (+13 more)
+
+### Community 24 - "ln"
+Cohesion: 0.10
+Nodes (3): ft, ln, en()
 
 ### Community 25 - "select2.full.js"
 Cohesion: 0.08
-Nodes (15): callDep(), ContainerCSS(), countResults(), DropdownCSS(), handler(), hasProp(), makeNormalize(), makeRelParts() (+7 more)
+Nodes (15): AttachContainer(), callDep(), ContainerCSS(), countResults(), DropdownCSS(), handler(), hasProp(), makeNormalize() (+7 more)
 
 ### Community 27 - "bootstrap.bundle.min.js"
-Cohesion: 0.05
-Nodes (51): ae(), Be(), Bt(), C(), Ce(), D(), _e(), ee() (+43 more)
+Cohesion: 0.11
+Nodes (18): C(), D(), _e(), getDataAttributes(), getSelectorFromElement(), k(), L(), M() (+10 more)
 
 ### Community 28 - "bootstrap-table-filter-control.min.js"
 Cohesion: 0.18
@@ -373,8 +371,12 @@ Cohesion: 0.10
 Nodes (14): G(), _arrayLikeToArray(), augment(), cacheAstral(), cacheInvertedBmp(), charCode(), clipDuplicates(), copyRegex() (+6 more)
 
 ### Community 30 - "bootstrap.bundle.min.js"
-Cohesion: 0.13
-Nodes (17): C(), D(), _e(), getDataAttributes(), k(), L(), M(), O() (+9 more)
+Cohesion: 0.11
+Nodes (18): ae(), C(), D(), _e(), getDataAttributes(), k(), L(), M() (+10 more)
+
+### Community 31 - "ln"
+Cohesion: 0.08
+Nodes (3): dn, ln, en()
 
 ### Community 32 - "bootstrap-table-filter-control.min.js"
 Cohesion: 0.18
@@ -389,16 +391,16 @@ Cohesion: 0.12
 Nodes (25): CURRENT_MONTH, CURRENT_MONTH_WEEKS, [CURRENT_WEEK, CURRENT_WEEK_INDEX], CURRENT_YEAR, desablePreviousDays(), disableWeekChechboxes(), fillFoodTable(), fillFoodTablebody() (+17 more)
 
 ### Community 36 - "SelectAdapter"
-Cohesion: 0.12
-Nodes (4): ArrayAdapter(), BaseAdapter(), SelectAdapter(), Tags()
+Cohesion: 0.16
+Nodes (3): ArrayAdapter(), BaseAdapter(), SelectAdapter()
 
 ### Community 39 - "coerce_time_cell"
-Cohesion: 0.11
-Nodes (10): Command, BaseCommand, 3362:5:Rest=00:30' -> {(3362, 5, 'Rest'): '00:30'}, coerce_time_cell(), Normalize a duration cell to canonical "hh:mm", or None if it is not a duration., CoerceTimeCellTests, TestCase, Unit table for the write-path canonicalizer.      Decimal input is read as decim (+2 more)
+Cohesion: 0.17
+Nodes (7): Command, BaseCommand, 3362:5:Rest=00:30' -> {(3362, 5, 'Rest'): '00:30'}, coerce_time_cell(), Normalize a duration cell to canonical "hh:mm", or None if it is not a duration., CoerceTimeCellTests, Unit table for the write-path canonicalizer.      Decimal input is read as decim
 
 ### Community 40 - ".apply"
-Cohesion: 0.12
-Nodes (6): AjaxAdapter(), DecoratedClass(), Defaults(), makeRequire(), Options(), SingleSelection()
+Cohesion: 0.10
+Nodes (7): AjaxAdapter(), DecoratedClass(), Defaults(), Dropdown(), makeRequire(), Options(), Translation()
 
 ### Community 41 - "esfa_eyes_dashboard.js"
 Cohesion: 0.16
@@ -414,15 +416,19 @@ Nodes (7): getElementFromSelector(), xn, An(), bn(), tn(), wn(), yn()
 
 ### Community 45 - ".append"
 Cohesion: 0.13
-Nodes (3): AttachContainer(), InfiniteScroll(), MultipleSelection()
+Nodes (4): HidePlaceholder(), MultipleSelection(), Placeholder(), SingleSelection()
+
+### Community 46 - "esfa_eyes_dashboard.js"
+Cohesion: 0.11
+Nodes (3): Ii, q, remove()
 
 ### Community 47 - "ke"
-Cohesion: 0.20
-Nodes (24): ae(), Be(), Bt(), Ce(), ee(), Fe(), Gt(), Ht() (+16 more)
+Cohesion: 0.22
+Nodes (23): Be(), Bt(), Ce(), ee(), Fe(), Gt(), Ht(), ie() (+15 more)
 
 ### Community 49 - "xn"
-Cohesion: 0.24
-Nodes (4): getElementFromSelector(), xn, An(), yn()
+Cohesion: 0.20
+Nodes (7): getElementFromSelector(), xn, An(), bn(), tn(), wn(), yn()
 
 ### Community 50 - "models.py"
 Cohesion: 0.15
@@ -432,10 +438,6 @@ Nodes (17): EsfaEyesAdmin, Migration, migrate_kia_products_info(), Migration, ad
 Cohesion: 0.15
 Nodes (16): CURRENT_MONTH, CURRENT_YEAR, disable_btns(), enable_btns(), export_reports(), get_active_day_report(), get_reporting_limit(), get_reports_by_users() (+8 more)
 
-### Community 52 - "ci"
-Cohesion: 0.07
-Nodes (3): ci, q, W
-
 ### Community 53 - "daily_report_management.js"
 Cohesion: 0.15
 Nodes (16): CURRENT_MONTH, CURRENT_YEAR, disable_btns(), enable_btns(), export_reports(), get_active_day_report(), get_reporting_limit(), get_reports_by_users() (+8 more)
@@ -444,57 +446,65 @@ Nodes (16): CURRENT_MONTH, CURRENT_YEAR, disable_btns(), enable_btns(), export_r
 Cohesion: 0.16
 Nodes (20): createInfoIcon(), createNumericTable(), createObjectTable(), getBackgroundColor(), getCurrencies(), getDetailedSales(), getEyesData(), getRemainingDays() (+12 more)
 
+### Community 56 - "admin.py"
+Cohesion: 0.19
+Nodes (24): ae(), Be(), Bt(), Ce(), ee(), Fe(), Gt(), Ht() (+16 more)
+
+### Community 57 - "FoodCostManagementApiView"
+Cohesion: 0.18
+Nodes (3): FoodCostManagementApiView, OrderFoodApiView, Food_data
+
 ### Community 58 - "MonthlyReportApiView"
-Cohesion: 0.23
-Nodes (6): MonthlyReportApiView, Series, Return False when code has new fields but the DB migration is not applied yet., Normalize old row shapes in memory only; reports must not write sheets., Whole minutes per cell. Project cells are percentage * minutes, so they are, returns sheet column sums
+Cohesion: 0.12
+Nodes (14): MonthlyReportApiView, PublicMonthlyReportApiView, QuerySet, Series, Return False when code has new fields but the DB migration is not applied yet., Normalize old row shapes in memory only; reports must not write sheets., Whole minutes per cell. Project cells are percentage * minutes, so they are, returns sheet column sums (+6 more)
 
 ### Community 59 - "jsuites.js"
 Cohesion: 0.14
 Nodes (6): gamma0(), gamma1(), rotr(), shr(), sigma0(), sigma1()
 
 ### Community 61 - ".get"
-Cohesion: 0.13
-Nodes (7): HidePlaceholder(), InitSelection(), MaximumInputLength(), MinimumInputLength(), Placeholder(), Query(), Tokenizer()
+Cohesion: 0.14
+Nodes (6): InitSelection(), MaximumInputLength(), MinimumInputLength(), Query(), Tags(), Tokenizer()
 
 ### Community 65 - "jsuites.js"
 Cohesion: 0.14
 Nodes (6): gamma0(), gamma1(), rotr(), shr(), sigma0(), sigma1()
 
 ### Community 66 - "InfoApiView"
-Cohesion: 0.18
-Nodes (5): InfoApiView, PublicMonthlyReportApiView, QuerySet, Return monthly ESFA mean hours in one cheap aggregate query.          The old pa, Return sheet column sums without pandas; used by the public info page.
+Cohesion: 0.29
+Nodes (3): InfoApiView, Return monthly ESFA mean hours in one cheap aggregate query.          The old pa, Return sheet column sums without pandas; used by the public info page.
 
 ### Community 67 - "SheetEmptyProtectionTests"
 Cohesion: 0.20
 Nodes (3): TestCase, Guards the hours grid against being wiped by empty/partial saves     (dropped co, SheetEmptyProtectionTests
 
 ### Community 68 - "find"
-Cohesion: 0.17
-Nodes (18): addCombinator(), assert(), compile(), condense(), createPositionalPseudo(), elementMatcher(), find(), markFunction() (+10 more)
+Cohesion: 0.18
+Nodes (17): addCombinator(), assert(), compile(), condense(), createPositionalPseudo(), elementMatcher(), find(), markFunction() (+9 more)
 
 ### Community 69 - "EsfaEyesApiView"
 Cohesion: 0.15
 Nodes (9): CheckSubmissionsApiView, CurrenciesApiView, DetailedSalesApiView, EsfaEyesApiView, GlobalSalesApiView, APIView, Server-side proxy for the brsapi.ir Gold/Currency feed.  	The browser cannot cal, Superuser-only manual dry run of check_submissions, directly or via Hiddify/vpn_ (+1 more)
+
+### Community 70 - "ci"
+Cohesion: 0.23
+Nodes (4): N(), parents(), fn(), pn()
 
 ### Community 71 - "daily_report.js"
 Cohesion: 0.18
 Nodes (12): CURRENT_MONTH, CURRENT_YEAR, get_active_day_report(), get_report(), getRequest(), handle_submit_button_activation(), is_submit_valid(), postRequest() (+4 more)
 
 ### Community 72 - "views.py"
-Cohesion: 0.13
-Nodes (17): EyesView, BaseView, DailyReport, DailyReportManagement, FoodDataView, FoodFormView, HomePageView, HoursInfoView (+9 more)
+Cohesion: 0.21
+Nodes (14): BaseView, DailyReport, DailyReportManagement, FoodDataView, FoodFormView, HomePageView, HoursInfoView, HoursView (+6 more)
 
 ### Community 73 - ".on"
-Cohesion: 0.22
-Nodes (3): AttachBody(), CloseOnSelect(), EventRelay()
+Cohesion: 0.18
+Nodes (4): AttachBody(), CloseOnSelect(), EventRelay(), SelectOnClose()
 
 ### Community 74 - "daily_report.js"
 Cohesion: 0.18
 Nodes (12): CURRENT_MONTH, CURRENT_YEAR, get_active_day_report(), get_report(), getRequest(), handle_submit_button_activation(), is_submit_valid(), postRequest() (+4 more)
-
-### Community 75 - "ft"
-Cohesion: 0.17
-Nodes (3): ft, getSelectorFromElement(), en()
 
 ### Community 77 - "N"
 Cohesion: 0.23
@@ -509,8 +519,8 @@ Cohesion: 0.26
 Nodes (13): a(), c(), e(), f(), h(), i(), l(), n() (+5 more)
 
 ### Community 80 - "ee"
-Cohesion: 0.25
-Nodes (19): c(), ee(), F(), I(), L(), N(), ne(), o() (+11 more)
+Cohesion: 0.34
+Nodes (15): c(), ee(), F(), I(), ne(), o(), Q(), re() (+7 more)
 
 ### Community 81 - "bootstrap-table-export.min.js"
 Cohesion: 0.26
@@ -533,8 +543,8 @@ Cohesion: 0.15
 Nodes (14): adoptValue(), ajaxConvert(), ajaxHandleResponses(), Animation(), camelCase(), createFxNow(), createTween(), defaultPrefilter() (+6 more)
 
 ### Community 86 - "select2.full.min.js"
-Cohesion: 0.24
-Nodes (10): A(), c(), e(), l(), n(), S(), t(), u() (+2 more)
+Cohesion: 0.15
+Nodes (18): kt(), L(), N(), T(), Tt(), Ut(), A(), b() (+10 more)
 
 ### Community 87 - "bootstrap-table-editable.min.js"
 Cohesion: 0.29
@@ -565,12 +575,8 @@ Cohesion: 0.26
 Nodes (4): SimpleTestCase, Rest only offsets time worked that day. rowMinutes() in hours.html and     calcu, RestHoursTests, _row()
 
 ### Community 98 - "SheetTimeCellApiTests"
-Cohesion: 0.26
-Nodes (4): Regression for the reported bug (Soheil Safavi, 1405/5 day 5).          Rest "0., Guard against an over-strict validator.          255 live cells hold the int 0,, The save endpoint must canonicalize duration cells before storing them., SheetTimeCellApiTests
-
-### Community 99 - "View"
-Cohesion: 0.23
-Nodes (8): drop_zero_columns(), PaymentExcelExportView, ProjectsYearlyReportView, DataFrame, QuerySet, Series, Drop columns that sum to zero across every row (e.g. projects nobody worked on)., UsersMonthlyReportView
+Cohesion: 0.14
+Nodes (7): TestCase, Regression for the reported bug (Soheil Safavi, 1405/5 day 5).          Rest "0., Guard against an over-strict validator.          255 live cells hold the int 0,, The repair command fixes stored cells and recomputes the aggregates., The save endpoint must canonicalize duration cells before storing them., RepairTimeCellsCommandTests, SheetTimeCellApiTests
 
 ### Community 101 - "domManip"
 Cohesion: 0.20
@@ -640,6 +646,10 @@ Nodes (5): Migration, populate_auto_hour_id(), Populate auto_hour_ID field based
 Cohesion: 0.47
 Nodes (5): esfa_persian_holidays, getHolidays(), IsHoliday(), persianCharsMap, replaceChars()
 
+### Community 132 - "Ee"
+Cohesion: 0.23
+Nodes (12): b(), be(), Ee(), he(), le(), Oe(), qe(), se() (+4 more)
+
 ### Community 134 - "esfa_persian_holidays.js"
 Cohesion: 0.47
 Nodes (5): esfa_persian_holidays, getHolidays(), IsHoliday(), persianCharsMap, replaceChars()
@@ -651,6 +661,10 @@ Nodes (3): RFC-2046, doAjaxSubmit(), replaceDocument()
 ### Community 140 - "export_selectable_fields.js"
 Cohesion: 0.60
 Nodes (3): hideUnselectedResourceFields(), onResourceSelected(), showSelectedResourceFields()
+
+### Community 142 - "views.py"
+Cohesion: 0.40
+Nodes (4): JSONResponseMixin, A mixin that can be used to render a JSON response., Returns a JSON response, transforming 'context' to make the payload., Returns an object that will be serialized as JSON by json.dumps().
 
 ### Community 144 - "0021_auto_20240724_1102.py"
 Cohesion: 0.67
@@ -673,20 +687,24 @@ Cohesion: 0.67
 Nodes (4): he(), le(), qt(), xe()
 
 ### Community 324 - "MainReportView"
-Cohesion: 0.20
-Nodes (7): DetailedReportView, HoursExcelImportView, ImportStatusView, MainReportView, PaymentExcelImportView, Projects, then Total, then a live =SUM() of the projects, all as real numbers, View
+Cohesion: 0.15
+Nodes (9): DetailedReportView, HoursExcelImportView, ImportStatusView, MainReportView, PaymentExcelExportView, PaymentExcelImportView, Projects, then Total, then a live =SUM() of the projects, all as real numbers, UsersMonthlyReportView (+1 more)
+
+### Community 329 - "xe"
+Cohesion: 0.67
+Nodes (4): he(), le(), qt(), xe()
 
 ## Knowledge Gaps
 - **167 isolated node(s):** `vpn.sh script`, `vpn_dry.sh script`, `Migration`, `Migration`, `Migration` (+162 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **111 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **114 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `y()` connect `plotly-basic.min.js` to `JQuery-3.6.0.min.js`, `jdate.min.js`, `sheet_mobile.js`, `food_data.js`?**
   _High betweenness centrality (0.014) - this node is a cross-community bridge._
-- **Why does `i()` connect `plotly-basic.min.js` to `Ui`, `bootstrap.bundle.min.js`?**
+- **Why does `i()` connect `plotly-basic.min.js` to `JQuery-3.6.0.min.js`, `admin.py`?**
   _High betweenness centrality (0.008) - this node is a cross-community bridge._
 - **Why does `renderSheet()` connect `food_data.js` to `plotly-basic.min.js`?**
   _High betweenness centrality (0.008) - this node is a cross-community bridge._
